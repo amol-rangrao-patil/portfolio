@@ -14,7 +14,7 @@ function AnalyticsLoader() {
   return (
     <div className="analytics-loader" role="status" aria-label="Loading Amol Patil's data analytics portfolio">
       <div className="loader-grid" aria-hidden="true" />
-      <div className="loader-content">
+      <div className="loader-content">\n        <div className="loader-brand-mark" aria-hidden="true"><img src="/images/amol-analytics-logo.svg" alt="" /></div>
         <div className="loader-chart" aria-hidden="true">
           <svg viewBox="0 0 280 132" role="presentation">
             <defs>
