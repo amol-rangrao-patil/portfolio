@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="10" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#183b36"/><stop offset="1" stop-color="#101b22"/></linearGradient>
+    <linearGradient id="emerald" x1="29" y1="91" x2="91" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#168c7a"/><stop offset="1" stop-color="#65d1b4"/></linearGradient>
+    <linearGradient id="gold" x1="62" y1="70" x2="105" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#b98b4e"/><stop offset="1" stop-color="#f0d59a"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
+  <rect x="5" y="5" width="118" height="118" rx="29" stroke="#4bb69b" stroke-opacity=".48" stroke-width="2"/>
+  <path d="M25 98V85H38V98M46 98V68H59V98M67 98V53H80V98" stroke="url(#emerald)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 68L48 52L66 57L101 28" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M87 28H101V42" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="52" r="3.5" fill="#f0d59a"/><circle cx="66" cy="57" r="3.5" fill="#f0d59a"/>
+</svg>
