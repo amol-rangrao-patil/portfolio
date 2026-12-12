@@ -4161,3 +4161,198 @@ body,
   .contact-banner-actions { flex-basis: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .contact-method { transition: none; } }
+
+
+/* Remaining portfolio polish — KPI, skills, workflow, milestones and contact */
+.stat-grid {
+  gap: 16px;
+}
+.stat-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 154px;
+  padding: 22px 21px;
+  border: 1px solid rgba(113,89,223,.15);
+  border-radius: 20px;
+  background: linear-gradient(145deg,#ffffff 0%,#f8f7ff 100%);
+  box-shadow: 0 12px 30px rgba(41,41,67,.075);
+  transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 130px;
+  height: 130px;
+  top: -76px;
+  right: -48px;
+  border-radius: 50%;
+  background: var(--stat-glow,rgba(113,89,223,.12));
+}
+.stat-card:hover,
+.stat-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--stat-accent,rgba(113,89,223,.42));
+  box-shadow: 0 18px 36px rgba(41,41,67,.12);
+}
+.stat-card-lilac { --stat-accent:rgba(113,89,223,.48); --stat-glow:rgba(113,89,223,.15); }
+.stat-card-yellow { --stat-accent:rgba(21,156,154,.45); --stat-glow:rgba(21,156,154,.13); }
+.stat-card-blue { --stat-accent:rgba(57,120,232,.45); --stat-glow:rgba(57,120,232,.13); }
+.stat-card .stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--analytics-purple,#7159df);
+  background: rgba(113,89,223,.10);
+}
+.stat-card-yellow .stat-icon { color:#087f7d; background:rgba(21,156,154,.11); }
+.stat-card-blue .stat-icon { color:#3978e8; background:rgba(57,120,232,.11); }
+.stat-card > strong {
+  display: block;
+  margin: 17px 0 5px;
+  color: #292943;
+  font-size: clamp(25px,2.4vw,31px);
+  font-weight: 850;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+.stat-card > span:not(.stat-icon):not(.stat-arrow):not(.stat-accent) {
+  color: #687087;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+.stat-card .stat-arrow { color:#8b83b7; }
+
+.skills-dashboard {
+  border: 1px solid rgba(113,89,223,.14);
+  box-shadow: 0 18px 48px rgba(41,41,67,.07);
+}
+.skills-section-heading { margin-bottom: 24px; }
+.skills-total {
+  border: 1px solid rgba(113,89,223,.18);
+  border-radius: 17px;
+  background: linear-gradient(135deg,#fff 0%,#f1efff 100%);
+  box-shadow: 0 8px 22px rgba(41,41,67,.06);
+}
+.skills-total strong { color:#6048cf; }
+.skill-visual-card,
+.skill-count-card,
+.skill-table-card {
+  border: 1px solid #e6e4f1;
+  border-radius: 19px;
+  box-shadow: 0 10px 28px rgba(41,41,67,.055);
+}
+.skill-visual-card-heading h3,
+.skill-count-card h3,
+.skill-table-card h3 { letter-spacing:-.025em; }
+.skill-donut-legend-item,
+.skill-column-item,
+.skill-count-cell {
+  transition: color .18s ease,background .18s ease,transform .18s ease;
+}
+.skill-donut-legend-item:hover,
+.skill-column-item:hover,
+.skill-count-cell:hover { transform:translateY(-2px); }
+.skill-table { border-collapse:separate; border-spacing:0 7px; }
+.skill-table tbody tr {
+  background:rgba(248,247,255,.72);
+  transition:background .18s ease;
+}
+.skill-table tbody tr:hover { background:#f0edff; }
+.skill-table tbody th,
+.skill-table tbody td { border-top:1px solid #ebe8f6; border-bottom:1px solid #ebe8f6; }
+.skill-table tbody th:first-child { border-left:1px solid #ebe8f6; border-radius:12px 0 0 12px; }
+.skill-table tbody td:last-child { border-right:1px solid #ebe8f6; border-radius:0 12px 12px 0; }
+.skill-table-tag {
+  border:1px solid rgba(113,89,223,.15);
+  background:linear-gradient(135deg,#fff,#f5f2ff);
+  box-shadow:0 3px 8px rgba(41,41,67,.035);
+}
+.soft-skill-item,
+.hobby-card {
+  border:1px solid #e8e5f3;
+  box-shadow:0 8px 20px rgba(41,41,67,.045);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.soft-skill-item:hover,
+.hobby-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(57,120,232,.3);
+  box-shadow:0 13px 25px rgba(41,41,67,.08);
+}
+
+/* Workflow: connected process presentation without changing its content */
+.workflow-section {
+  border-color:rgba(113,89,223,.17);
+  background:
+    radial-gradient(circle at 96% 0%,rgba(57,120,232,.09),transparent 30%),
+    radial-gradient(circle at 0% 100%,rgba(217,107,170,.06),transparent 32%),
+    linear-gradient(135deg,#fff 0%,#faf9ff 100%);
+}
+.workflow-step {
+  border-color:#e7e4f2;
+  box-shadow:0 7px 18px rgba(41,41,67,.035);
+}
+.workflow-step-number { box-shadow:0 6px 14px rgba(113,89,223,.2); }
+.workflow-step:nth-child(2) .workflow-step-number { box-shadow:0 6px 14px rgba(57,120,232,.2); }
+.workflow-step:nth-child(3) .workflow-step-number { box-shadow:0 6px 14px rgba(21,156,154,.2); }
+.workflow-step:nth-child(4) .workflow-step-number { box-shadow:0 6px 14px rgba(242,155,56,.2); }
+.workflow-step:nth-child(5) .workflow-step-number { box-shadow:0 6px 14px rgba(217,107,170,.2); }
+
+/* Certificates and milestones */
+.highlight-grid { gap:16px; }
+.highlight-card {
+  overflow:hidden;
+  border:1px solid rgba(41,41,67,.1);
+  border-radius:17px;
+  box-shadow:0 9px 24px rgba(41,41,67,.08);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.highlight-card:hover,
+.highlight-card:focus-visible {
+  transform:translateY(-4px);
+  border-color:rgba(113,89,223,.42);
+  box-shadow:0 16px 32px rgba(41,41,67,.14);
+}
+.highlight-card img { transition:transform .35s ease; }
+.highlight-card:hover img { transform:scale(1.035); }
+.highlight-category {
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;
+  background:rgba(41,41,67,.72);
+  backdrop-filter:blur(10px);
+}
+.highlight-title { text-wrap:balance; text-shadow:0 2px 12px rgba(0,0,0,.35); }
+
+/* Contact remains email/phone-first; social links stay in the footer */
+.contact-method {
+  min-height:82px;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.contact-method:focus-visible {
+  outline:3px solid #63d6b5;
+  outline-offset:3px;
+}
+.contact-banner-copy h2 { text-wrap:balance; }
+.contact-banner-copy p { max-width:440px; line-height:1.75; }
+
+@media (max-width:760px) {
+  .stat-grid { gap:11px; }
+  .stat-card { min-height:138px; padding:17px 15px; border-radius:16px; }
+  .stat-card > strong { margin-top:13px; font-size:25px; }
+  .skills-total { padding:12px 14px; }
+  .workflow-steps { align-items:stretch; }
+  .highlight-grid { gap:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .stat-card,.soft-skill-item,.hobby-card,.highlight-card,.highlight-card img,.contact-method {
+    transition:none;
+  }
+  .stat-card:hover,.soft-skill-item:hover,.hobby-card:hover,.highlight-card:hover,.highlight-card:hover img {
+    transform:none;
+  }
+}
