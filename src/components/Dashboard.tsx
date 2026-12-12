@@ -70,11 +70,12 @@ type ChartFocus = {
 };
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "overview", label: "Home" },
-  { id: "projects", label: "Work" },
-  { id: "workflow", label: "Workflow" },
-  { id: "skills", label: "Skills" },
+  { id: "about", label: "About Me" },
+  { id: "skills", label: "Technical Skills" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "achievements", label: "Achievements" },
+  { id: "education", label: "Education" },
+  { id: "achievements", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -1250,14 +1251,6 @@ export function Dashboard() {
                 <a className="contact-method" href="mailto:amolemail10@gmail.com">
                   <Mail size={17} aria-hidden="true" />
                   <span><small>Email me</small><strong>amolemail10@gmail.com</strong></span>
-                </a>
-              </div>
-              <div className="contact-social-links" aria-label="Social media profiles">
-                <a href="https://github.com/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">
-                  <Github size={16} aria-hidden="true" /> GitHub <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-                <a href="https://linkedin.com/in/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">
-                  <Linkedin size={16} aria-hidden="true" /> LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
