@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { MessageSquare, X, Send, Bot, User, Loader2, Sparkles } from "lucide-react";
+import { MessageSquare, X, Send, Bot, User, Loader2 } from "lucide-react";
 import { GoogleGenAI } from "@google/genai";
 
 const SYSTEM_INSTRUCTION = `
@@ -189,9 +189,6 @@ export function AIChat() {
                   <Send className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[9px] text-center mt-2 text-muted-foreground uppercase tracking-widest font-bold flex items-center justify-center gap-1">
-                <Sparkles className="w-2 h-2" /> Powered by Gemini AI
-              </p>
             </div>
           </motion.div>
         )}

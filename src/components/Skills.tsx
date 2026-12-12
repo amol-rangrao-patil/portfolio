@@ -5,7 +5,15 @@ import { cn } from "../lib/utils";
 import { SectionHeader } from "./SectionHeader";
 
 export function Skills() {
-  const categories = ["Programming Languages", "Database", "Data Visualization", "Version Control", "Generative AI", "Emerging Technologies"];
+  const categories = [
+    "Programming Languages",
+    "Querying & Databases",
+    "Data Visualization & BI",
+    "Developer Tools",
+    "Data Science Libraries",
+    "AI & Machine Learning",
+    "Analytics Methods",
+  ];
 
   return (
     <section id="skills" className="py-24 px-4 sm:px-6 md:px-12 lg:px-16 relative overflow-hidden scroll-mt-24">
@@ -68,11 +76,12 @@ export function Skills() {
                   </h3>
                   <div className="p-2 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors" aria-hidden="true">
                     {category === "Programming Languages" && <Icons.Code2 className="w-5 h-5" />}
-                    {category === "Database" && <Icons.Database className="w-5 h-5" />}
-                    {category === "Data Visualization" && <Icons.BarChart3 className="w-5 h-5" />}
-                    {category === "Version Control" && <Icons.GitBranch className="w-5 h-5" />}
-                    {category === "Generative AI" && <Icons.Zap className="w-5 h-5" />}
-                    {category === "Emerging Technologies" && <Icons.Brain className="w-5 h-5" />}
+                    {category === "Querying & Databases" && <Icons.Database className="w-5 h-5" />}
+                    {category === "Data Visualization & BI" && <Icons.BarChart3 className="w-5 h-5" />}
+                    {category === "Developer Tools" && <Icons.GitBranch className="w-5 h-5" />}
+                    {category === "Data Science Libraries" && <Icons.Binary className="w-5 h-5" />}
+                    {category === "AI & Machine Learning" && <Icons.Brain className="w-5 h-5" />}
+                    {category === "Analytics Methods" && <Icons.Search className="w-5 h-5" />}
                   </div>
                 </div>
 

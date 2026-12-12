@@ -2,7 +2,7 @@
 
 **[🚀 View Live Demo on Vercel](https://amolrangraopatil.vercel.app/)**  
 
-A modern, responsive, and highly interactive portfolio website showcasing my skills, experience, projects, and achievements. The application is built with React and Vite, utilizing Tailwind CSS for styling and Framer Motion for complex scroll and micro-animations.
+A responsive, dashboard-style portfolio showcasing my data analysis projects, skills, experience, and achievements. The application is built with React and Vite, with a light interface that automatically shifts its colour palette by season.
 
 ## 📸 Screenshots
 
@@ -12,19 +12,23 @@ A modern, responsive, and highly interactive portfolio website showcasing my ski
 
 ## 🚀 Features
 
-- **Dynamic Hero Section:** Engaging animated intro with glass-morphism effects.
-- **Interactive UI:** Smooth scrolling, page transitions, and micro-interactions powered by Framer Motion.
-- **Projects Showcase:** An interactive horizontal carousel layout (`My Works`) to feature detailed case studies like Zomato Data Analysis and Jarvis AI.
-- **Skills & Experience:** Visual representation of technical skills categorized by domains (Python, Data Viz, Gen AI, etc.) alongside professional journey.
-- **Day/Night Background:** A dynamic, visually appealing animated background tailored to enhance the visual experience.
+- **Dashboard Overview:** An analyst-focused home page with portfolio metrics, clear sections, and featured case studies.
+- **Visual Analytics:** Interactive charts show project mix, skill counts, and achievement categories using counts derived from the portfolio data.
+- **Skills Dashboard:** A skill-mix donut, category count bars, and a complete tools table organize all listed skills without implying proficiency.
+- **Luxury Glass UI:** A soft blurred backdrop, frosted panels, seasonal accents, and readable responsive layouts unify the dashboard.
+- **Personal Strengths:** Soft skills and hobbies share one compact, responsive panel; subtle ambient and chart animations respect reduced-motion settings.
+- **Interactive Projects:** Filter projects by focus area and open each card for more details.
+- **Complete Skills Overview:** Explore all technical skill categories and review soft skills and core competencies.
+- **Sticky Top Navigation:** Jump to Home, About, Education, Hobbies, Projects, Skills, Experience, Achievements, or Contact.
+- **Experience & Highlights:** Browse internships, education, and clickable achievement certificates.
+- **Automatic seasonal colours:** Spring (Feb–Mar), summer (Apr–May), monsoon (Jun–Sep), and winter (Oct–Jan) palettes change automatically without a theme switcher.
 - **Fully Responsive:** Optimized seamlessly for both desktop and mobile devices.
 
 ## 💻 Tech Stack
 
 - **Framework:** [React 19](https://react.dev/)
 - **Build Tool:** [Vite](https://vitejs.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animations:** [Motion (Framer Motion)](https://motion.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) and custom responsive CSS
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Language:** TypeScript
 

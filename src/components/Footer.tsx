@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Github, Linkedin, Twitter, Heart } from "lucide-react";
+import { Github, Linkedin, Heart } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,7 +9,8 @@ export function Footer() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="flex flex-col items-center md:items-start gap-4">
           <motion.a
-            href="#"
+            href="#overview"
+            aria-label="Amol Patil portfolio home"
             whileHover={{ scale: 1.05 }}
             className="text-2xl font-display font-bold tracking-tighter bg-gradient-to-r from-primary to-amber-400 bg-clip-text text-transparent"
           >
@@ -24,15 +25,17 @@ export function Footer() {
         <div className="flex flex-col items-center gap-6">
           <div className="flex items-center gap-6">
             {[
-              { icon: Github, href: "https://github.com/amol-rangrao-patil" },
-              { icon: Linkedin, href: "https://linkedin.com/in/amol-rangrao-patil" },
-              { icon: Twitter, href: "#" },
-            ].map((social, i) => (
+              { name: "GitHub", icon: Github, href: "https://github.com/amol-rangrao-patil" },
+              { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com/in/amol-rangrao-patil" },
+            ].map((social) => (
               <motion.a
-                key={i}
+                key={social.name}
                 href={social.href}
+                aria-label={social.name}
+                target="_blank"
+                rel="noopener noreferrer"
                 whileHover={{ y: -4, scale: 1.1 }}
-                className="p-3 rounded-full glass hover:bg-white/10 dark:hover:bg-black/20 transition-colors"
+                className="p-3 rounded-full glass hover:bg-white/10 transition-colors"
               >
                 <social.icon className="w-5 h-5 text-foreground" />
               </motion.a>

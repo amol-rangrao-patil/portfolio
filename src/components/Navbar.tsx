@@ -1,6 +1,5 @@
 import { motion, useScroll, AnimatePresence } from "motion/react";
 import { Menu, X, ChevronRight } from "lucide-react";
-import { ThemeToggle } from "./ThemeToggle";
 import { useState, useEffect } from "react";
 import { cn } from "../lib/utils";
 
@@ -184,14 +183,10 @@ export function Navbar() {
             );
           })}
           
-          <div className="pl-2 lg:pl-4 ml-2 lg:ml-4 border-l border-white/10">
-            <ThemeToggle />
-          </div>
         </div>
 
         {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-3 sm:gap-4">
-          <ThemeToggle />
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
             whileHover={{ scale: 1.1 }}

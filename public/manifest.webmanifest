@@ -1,11 +1,11 @@
 {
-  "name": "Amol Patil | Data Analyst & AI Enthusiast",
+  "name": "Amol Patil | Data Analyst Portfolio",
   "short_name": "Amol Patil",
-  "description": "Portfolio of Amol Rangrao Patil, a data analyst and AI enthusiast.",
+  "description": "Python and SQL projects, Power BI dashboards, and data visualisation by Amol Patil.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#071716",
-  "theme_color": "#071716",
+  "background_color": "#f7f8fc",
+  "theme_color": "#f7f8fc",
   "orientation": "portrait-primary",
   "icons": [
     {
