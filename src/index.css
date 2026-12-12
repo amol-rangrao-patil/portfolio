@@ -4004,3 +4004,104 @@ body,
   .welcome-actions .button-secondary { width: 100%; }
   .skills-total { padding: 9px; }
 }
+
+
+/* Premium analytics workflow section */
+.workflow-section {
+  margin: 28px 0;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #e6e4f1;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(57,120,232,.08), transparent 32%),
+    linear-gradient(135deg, #ffffff 0%, #faf9ff 100%);
+  box-shadow: 0 14px 36px rgba(41,41,67,.06);
+}
+.workflow-section .section-heading {
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.workflow-section .section-heading p,
+.workflow-intro {
+  max-width: 650px;
+  margin-top: 9px;
+  color: #596078;
+  line-height: 1.7;
+}
+.workflow-heading-icon {
+  flex: 0 0 auto;
+  color: #7159df;
+  padding: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #f0edff;
+}
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.workflow-step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 15px;
+  border: 1px solid #e8e5f3;
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.workflow-step:hover {
+  transform: translateY(-4px);
+  border-color: rgba(113,89,223,.35);
+  box-shadow: 0 12px 26px rgba(70,57,145,.09);
+}
+.workflow-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #7159df, #3978e8);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.workflow-step:nth-child(2) .workflow-step-number { background: linear-gradient(135deg, #3978e8, #159c9a); }
+.workflow-step:nth-child(3) .workflow-step-number { background: linear-gradient(135deg, #159c9a, #3978e8); }
+.workflow-step:nth-child(4) .workflow-step-number { background: linear-gradient(135deg, #f29b38, #d96baa); }
+.workflow-step:nth-child(5) .workflow-step-number { background: linear-gradient(135deg, #d96baa, #7159df); }
+.workflow-step h3 {
+  margin: 0 0 8px;
+  color: #292943;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.workflow-step p {
+  margin: 0;
+  color: #626780;
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 1050px) {
+  .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .workflow-section { padding: 20px 16px; }
+  .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .workflow-step { padding: 15px 12px; gap: 14px; }
+}
+@media (max-width: 420px) {
+  .workflow-steps { grid-template-columns: minmax(0, 1fr); }
+  .workflow-step { flex-direction: row; align-items: flex-start; }
+  .workflow-step-number { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-step { transition: none; }
+  .workflow-step:hover { transform: none; }
+}
