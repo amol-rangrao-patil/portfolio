@@ -48,7 +48,6 @@ type SectionId =
   | "overview"
   | "about"
   | "analytics"
-  | "workflow"
   | "hobbies"
   | "projects"
   | "skills"
@@ -70,7 +69,7 @@ type ChartFocus = {
 };
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "overview", label: "Home" },
-  { id: "about", label: "About Me" },
+  { id: "about", label: "About" },
   { id: "skills", label: "Technical Skills" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
@@ -698,34 +697,6 @@ export function Dashboard() {
               <strong>Data Science</strong><span>Current study focus</span>
               <span className="stat-accent accent-blue" />
             </button>
-          </section>
-
-          <section id="workflow" className="workflow-section dashboard-section reveal-on-scroll" aria-labelledby="workflow-title">
-            <div className="section-heading">
-              <div>
-                <div className="section-kicker">HOW I WORK</div>
-                <h2 id="workflow-title">From raw data to <span>clear decisions.</span></h2>
-                <p className="workflow-intro">A structured analytics process that keeps every insight traceable, useful, and easy to communicate.</p>
-              </div>
-              <GitBranch className="workflow-heading-icon" size={24} aria-hidden="true" />
-            </div>
-            <div className="workflow-steps">
-              {[
-                { title: "Data collection", description: "Understand the business question and gather relevant data from files, databases, or available sources." },
-                { title: "Data cleaning", description: "Review quality, handle missing values, remove duplicates, and prepare consistent datasets." },
-                { title: "Exploratory analysis", description: "Use Python, Pandas, NumPy, and SQL to identify patterns, relationships, and outliers." },
-                { title: "Visualization", description: "Build clear charts and dashboards with Power BI, Tableau, and Python visualization tools." },
-                { title: "Insights & reporting", description: "Summarize findings, explain their implications, and communicate practical next steps." },
-              ].map((step, index) => (
-                <article className="workflow-step" key={step.title}>
-                  <span className="workflow-step-number">0{index + 1}</span>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
           </section>
 
           <section id="analytics" className="analytics-grid dashboard-section reveal-on-scroll" aria-label="Portfolio analytics">
