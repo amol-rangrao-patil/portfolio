@@ -106,17 +106,17 @@ function getMilestoneGroup(category: string): Exclude<MilestoneFilter, "All mile
   return "Recognition";
 }
 
-const PROJECT_CHART_COLORS = ["#286344", "#be923e", "#4f8060", "#8f6c37", "#6f8152"];
+const PROJECT_CHART_COLORS = ["#7259df", "#e0b14c", "#66a8e4", "#56b997", "#eb8c9f"];
 const SKILL_CHART_COLORS = [
-  "#246342",
-  "#c09747",
-  "#507d5b",
-  "#8a6a38",
-  "#73864f",
-  "#44786b",
-  "#ad7a34",
-  "#5b6d48",
-  "#9c8b62",
+  "#7259df",
+  "#e0b14c",
+  "#66a8e4",
+  "#56b997",
+  "#eb8c9f",
+  "#9573d1",
+  "#4f91c8",
+  "#d88b55",
+  "#5aa58c",
 ];
 const SKILL_CHART_LABELS: Record<Skill["category"], string> = {
   "Programming Languages": "Lang",
@@ -129,7 +129,7 @@ const SKILL_CHART_LABELS: Record<Skill["category"], string> = {
   "AI & Machine Learning": "AI / ML",
   "Analytics Methods": "Methods",
 };
-const ACHIEVEMENT_CHART_COLORS = ["#285f40", "#c2933f", "#7d8c59", "#87683b", "#477867"];
+const ACHIEVEMENT_CHART_COLORS = ["#7259df", "#e0b14c", "#66a8e4", "#56b997", "#eb8c9f"];
 const PROJECT_DONUT_RADIUS = 51;
 const PROJECT_DONUT_CIRCUMFERENCE = 2 * Math.PI * PROJECT_DONUT_RADIUS;
 const SKILL_DONUT_RADIUS = 61;
