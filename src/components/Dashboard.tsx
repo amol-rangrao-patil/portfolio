@@ -582,7 +582,7 @@ export function Dashboard() {
           aria-label="Amol Patil portfolio home"
         >
           <span className="brand-mark" aria-hidden="true">
-            <img src="/images/logo2.png" alt="" />
+            <img src="/images/amol-analytics-logo.svg" alt="" />
           </span>
           <span className="brand-name">Amol Patil</span>
         </a>
