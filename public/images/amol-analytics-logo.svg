@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="bg" x1="12" y1="10" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#183b36"/><stop offset="1" stop-color="#101b22"/></linearGradient>
-    <linearGradient id="emerald" x1="29" y1="91" x2="91" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#168c7a"/><stop offset="1" stop-color="#65d1b4"/></linearGradient>
-    <linearGradient id="gold" x1="62" y1="70" x2="105" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#b98b4e"/><stop offset="1" stop-color="#f0d59a"/></linearGradient>
+    <linearGradient id="bg" x1="10" y1="8" x2="118" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#071c19"/><stop offset=".55" stop-color="#0d201e"/><stop offset="1" stop-color="#101b22"/></linearGradient>
+    <linearGradient id="gold" x1="26" y1="96" x2="76" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#a87535"/><stop offset=".55" stop-color="#f4d58c"/><stop offset="1" stop-color="#fff0c3"/></linearGradient>
+    <linearGradient id="teal" x1="63" y1="28" x2="111" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#8debd0"/><stop offset=".48" stop-color="#16a88e"/><stop offset="1" stop-color="#075e57"/></linearGradient>
+    <linearGradient id="orbit" x1="12" y1="24" x2="118" y2="108" gradientUnits="userSpaceOnUse"><stop stop-color="#0c927d"/><stop offset=".48" stop-color="#e6c17c"/><stop offset="1" stop-color="#0b927c"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
-  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)"/>
-  <rect x="5" y="5" width="118" height="118" rx="29" stroke="#4bb69b" stroke-opacity=".48" stroke-width="2"/>
-  <path d="M25 98V85H38V98M46 98V68H59V98M67 98V53H80V98" stroke="url(#emerald)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M25 68L48 52L66 57L101 28" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M87 28H101V42" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="48" cy="52" r="3.5" fill="#f0d59a"/><circle cx="66" cy="57" r="3.5" fill="#f0d59a"/>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#bg)"/>
+  <rect x="5" y="5" width="118" height="118" rx="28" stroke="#2b9a83" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="64" cy="64" r="51" stroke="url(#orbit)" stroke-width="1.7" stroke-opacity=".8"/>
+  <path d="M21 93L49 34L76 93H62L49 63L35 93H21Z" fill="url(#gold)" stroke="#f8dfa7" stroke-opacity=".7" stroke-width="1"/>
+  <path d="M62 35H87C105 35 111 44 111 56C111 69 103 77 88 77H76V93H62V35ZM76 48V64H87C94 64 98 61 98 56C98 51 94 48 87 48H76Z" fill="url(#teal)" stroke="#9debd8" stroke-opacity=".65" stroke-width="1"/>
+  <path d="M17 86C40 56 70 49 105 27" stroke="url(#gold)" stroke-width="3.3" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="105" cy="27" r="3.2" fill="#ffe8ad" filter="url(#glow)"/>
+  <path d="M80 86V78M87 86V72M94 86V66" stroke="#e7c27f" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
 </svg>
