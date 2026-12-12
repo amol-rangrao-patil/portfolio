@@ -4492,3 +4492,51 @@ body,
   .mobile-menu-button,.topbar-nav { transition: none !important; animation: none !important; }
   .topbar-nav-link:hover,.topbar-contact:hover,.topbar-brand:hover .brand-mark,.mobile-menu-button:hover { transform: none; }
 }
+
+
+/* Contact panel: align with the portfolio's clean white card surfaces */
+.contact-banner {
+  border: 1px solid #eeedf4 !important;
+  border-radius: 20px !important;
+  color: #292943 !important;
+  background: linear-gradient(145deg,#ffffff 0%,#fbfcfd 100%) !important;
+  box-shadow: 0 12px 30px rgba(41,41,67,.075) !important;
+}
+.contact-banner::after {
+  border-color: rgba(8,127,115,.10) !important;
+  box-shadow: 0 0 0 22px rgba(8,127,115,.025),0 0 0 46px rgba(196,154,82,.025) !important;
+}
+.contact-eyebrow { color: #087f73 !important; }
+.contact-eyebrow span {
+  background: #159b89 !important;
+  box-shadow: 0 0 0 4px rgba(21,155,137,.12) !important;
+}
+.contact-banner h2,
+.contact-banner-copy h2 { color: #292943 !important; }
+.contact-banner h2 em { color: #087f73 !important; }
+.contact-banner p,
+.contact-banner-copy p { color: #687087 !important; }
+.contact-method {
+  border: 1px solid #e8eaf0 !important;
+  border-radius: 14px !important;
+  color: #292943 !important;
+  background: linear-gradient(145deg,#ffffff 0%,#f7f9fa 100%) !important;
+  box-shadow: 0 7px 18px rgba(41,41,67,.055) !important;
+  backdrop-filter: none !important;
+}
+.contact-method > svg {
+  border-color: rgba(8,127,115,.12) !important;
+  color: #087f73 !important;
+  background: #eaf6f2 !important;
+}
+.contact-method small { color: #7b8492 !important; }
+.contact-method strong { color: #292943 !important; }
+.contact-method:hover {
+  border-color: rgba(8,127,115,.32) !important;
+  background: linear-gradient(145deg,#ffffff 0%,#f0f8f5 100%) !important;
+  box-shadow: 0 12px 24px rgba(41,41,67,.09) !important;
+}
+.contact-method:focus-visible {
+  outline: 3px solid rgba(8,127,115,.35) !important;
+  outline-offset: 3px;
+}
