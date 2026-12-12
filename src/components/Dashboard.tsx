@@ -603,6 +603,11 @@ export function Dashboard() {
                 scrollTo(id);
               }}
             >
+              {activeSection === id && (
+                <span className="nav-analytics-mark" aria-hidden="true">
+                  <i /><i /><i /><i />
+                </span>
+              )}
               <span>{label}</span>
             </a>
           ))}
