@@ -1265,23 +1265,7 @@ export function Dashboard() {
                 <ol>{selectedProject.approach.map((step) => <li key={step}>{step}</li>)}</ol>
               </div>
               <div className="case-study-deliverable"><span>DELIVERABLE</span><strong>{selectedProject.deliverable}</strong></div>
-              {selectedProject.image && (
-                <a
-                  className="project-reference"
-                  href={selectedProject.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open existing portfolio image for ${selectedProject.title}`}
-                >
-                  <img src={selectedProject.image} alt="" loading="lazy" />
-                  <span>
-                    <strong>Existing portfolio image</strong>
-                    <small>Open the original supporting image</small>
-                  </span>
-                  <ExternalLink size={16} aria-hidden="true" />
-                </a>
-              )}
-              <div className="modal-tags">{selectedProject.tags.map((tag) => <span key={tag}><Check size={13} />{tag}</span>)}</div>
+<div className="modal-tags">{selectedProject.tags.map((tag) => <span key={tag}><Check size={13} />{tag}</span>)}</div>
               <a className="button-primary modal-contact" href="mailto:amolemail10@gmail.com?subject=Let's%20talk%20about%20your%20project">Ask me about this project <Mail size={16} /></a>
             </div>
           </section>
