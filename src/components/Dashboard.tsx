@@ -676,29 +676,6 @@ export function Dashboard() {
             </div>
           </section>
 
-          <section className="stat-grid" aria-label="Data analyst portfolio metrics">
-            <button className="stat-card stat-card-lilac" onClick={() => scrollTo("projects")}>
-              <span className="stat-icon"><PieChart size={18} /></span><span className="stat-arrow"><ArrowUpRight size={17} /></span>
-              <strong>{PROJECTS.length.toString().padStart(2, "0")}</strong><span>Featured projects</span>
-              <span className="stat-accent accent-lilac" />
-            </button>
-            <button className="stat-card stat-card-yellow" onClick={() => scrollTo("skills")}>
-              <span className="stat-icon"><Code2 size={18} /></span><span className="stat-arrow"><ArrowUpRight size={17} /></span>
-              <strong>{SKILLS.length.toString().padStart(2, "0")}</strong><span>Technical skills</span>
-              <span className="stat-accent accent-yellow" />
-            </button>
-            <button className="stat-card stat-card-blue" onClick={() => scrollTo("experience")}>
-              <span className="stat-icon"><BriefcaseBusiness size={18} /></span><span className="stat-arrow"><ArrowUpRight size={17} /></span>
-              <strong>{EXPERIENCES.filter((item) => item.role.toLowerCase().includes("intern")).length.toString().padStart(2, "0")}</strong><span>Data internships</span>
-              <span className="stat-accent accent-blue" />
-            </button>
-            <button className="stat-card stat-card-blue" onClick={() => scrollTo("education")}>
-              <span className="stat-icon"><GraduationCap size={18} /></span><span className="stat-arrow"><ArrowUpRight size={17} /></span>
-              <strong>Data Science</strong><span>Current study focus</span>
-              <span className="stat-accent accent-blue" />
-            </button>
-          </section>
-
           <section id="analytics" className="analytics-grid dashboard-section reveal-on-scroll" aria-label="Portfolio analytics">
             <article className="panel analytics-panel project-mix-panel">
               <div className="analytics-heading">
@@ -853,50 +830,6 @@ export function Dashboard() {
                   <li><span>04</span><div><strong>Share what matters</strong><small>Make the takeaway clear with a visual.</small></div></li>
                 </ol>
               </div>
-            </div>
-          </section>
-
-          <section id="projects" className="panel projects-panel dashboard-section reveal-on-scroll">
-            <div className="section-heading">
-              <div><div className="section-kicker">SELECTED WORK</div><h2>A few projects I’ve <span>worked on.</span></h2></div>
-              <span className="section-count">{visibleProjects.length} projects <ArrowDownRight size={15} /></span>
-            </div>
-            <p className="projects-intro">Internship work, a real-world job simulation, dashboards and a few personal builds. Open a case study to see the brief, approach and deliverable.</p>
-            <div className="filter-row" aria-label="Filter projects">
-              {PROJECT_FILTERS.map((filter) => (
-                <button
-                  key={filter}
-                  className={`filter-chip ${projectFilter === filter ? "filter-chip-active" : ""}`}
-                  onClick={() => setProjectFilter(filter)}
-                  aria-pressed={projectFilter === filter}
-                >
-                  {filter === "All projects" && <Search size={14} />}
-                  {filter}
-                </button>
-              ))}
-            </div>
-            <div className="project-grid">
-              {visibleProjects.map((project, index) => (
-                <button
-                  className="project-card"
-                  key={project.id}
-                  onClick={() => setSelectedProject(project)}
-                  aria-haspopup="dialog"
-                >
-                  <span className={`project-image project-image-${index % 5} ${project.coverImage || project.image ? "" : "project-image-custom"}`}>
-                    <ProjectArtwork project={project} />
-                    {(project.coverImage || project.image) && <span className="project-image-overlay" />}
-                    <span className="project-type">{project.category}</span>
-                    <span className="project-open"><ArrowUpRight size={17} /></span>
-                  </span>
-                  <span className="project-copy">
-                    <span className="project-title">{project.title}</span>
-                    <span className="project-context">{project.context}</span>
-                    <span className="project-description">{project.description}</span>
-                    <span className="project-tags">{project.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</span>
-                  </span>
-                </button>
-              ))}
             </div>
           </section>
 
@@ -1119,6 +1052,50 @@ export function Dashboard() {
                 </div>
               </div>
             </section>
+          </section>
+
+          <section id="projects" className="panel projects-panel dashboard-section reveal-on-scroll">
+            <div className="section-heading">
+              <div><div className="section-kicker">SELECTED WORK</div><h2>A few projects I’ve <span>worked on.</span></h2></div>
+              <span className="section-count">{visibleProjects.length} projects <ArrowDownRight size={15} /></span>
+            </div>
+            <p className="projects-intro">Internship work, a real-world job simulation, dashboards and a few personal builds. Open a case study to see the brief, approach and deliverable.</p>
+            <div className="filter-row" aria-label="Filter projects">
+              {PROJECT_FILTERS.map((filter) => (
+                <button
+                  key={filter}
+                  className={`filter-chip ${projectFilter === filter ? "filter-chip-active" : ""}`}
+                  onClick={() => setProjectFilter(filter)}
+                  aria-pressed={projectFilter === filter}
+                >
+                  {filter === "All projects" && <Search size={14} />}
+                  {filter}
+                </button>
+              ))}
+            </div>
+            <div className="project-grid">
+              {visibleProjects.map((project, index) => (
+                <button
+                  className="project-card"
+                  key={project.id}
+                  onClick={() => setSelectedProject(project)}
+                  aria-haspopup="dialog"
+                >
+                  <span className={`project-image project-image-${index % 5} ${project.coverImage || project.image ? "" : "project-image-custom"}`}>
+                    <ProjectArtwork project={project} />
+                    {(project.coverImage || project.image) && <span className="project-image-overlay" />}
+                    <span className="project-type">{project.category}</span>
+                    <span className="project-open"><ArrowUpRight size={17} /></span>
+                  </span>
+                  <span className="project-copy">
+                    <span className="project-title">{project.title}</span>
+                    <span className="project-context">{project.context}</span>
+                    <span className="project-description">{project.description}</span>
+                    <span className="project-tags">{project.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </section>
 
           <section id="experience" className="panel experience-panel dashboard-section reveal-on-scroll">
