@@ -4,8 +4,8 @@
   "description": "Python and SQL projects, Power BI dashboards, and data visualisation by Amol Patil.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f8fc",
-  "theme_color": "#f7f8fc",
+  "background_color": "#101b22",
+  "theme_color": "#101b22",
   "orientation": "portrait-primary",
   "icons": [
     {
