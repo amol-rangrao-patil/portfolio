@@ -48,7 +48,6 @@ type SectionId =
   | "overview"
   | "about"
   | "analytics"
-  | "workflow"
   | "hobbies"
   | "projects"
   | "skills"
