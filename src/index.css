@@ -3535,3 +3535,53 @@ html, body, *, *::before, *::after {
     transform: none;
   }
 }
+
+
+/* Classic purple-blue chart palette: chart-only refinement */
+.skill-chart-row { color: #77758d; }
+.skill-chart-row:hover,
+.skill-chart-row-active { color: #5f4ac0; background: #f7f5ff; }
+.skill-chart-count,
+.skill-chart-note { color: #817e95; }
+.skill-bar-track,
+.skill-distribution-track,
+.achievement-distribution-track { background: #efedf7; }
+
+.project-donut-track,
+.skill-donut-track { stroke: #eeeaf8; }
+.project-donut-center strong,
+.skill-donut-center strong { color: #34334a; }
+.project-donut-center span,
+.skill-donut-center span { color: #77758d; }
+
+.project-legend-item,
+.skill-donut-legend-item,
+.skill-distribution-row,
+.achievement-distribution-row { color: #56536d; }
+.project-legend-item strong,
+.skill-donut-legend-item strong,
+.skill-distribution-row strong,
+.achievement-distribution-row strong { color: #34334a; }
+
+.hero-chart {
+  border-color: rgba(114, 89, 223, .12);
+  background:
+    linear-gradient(rgba(114, 89, 223, .07) 1px, transparent 1px),
+    rgba(255, 255, 255, .72);
+  background-size: 100% 25%;
+}
+.hero-chart-heading span,
+.hero-chart-column { color: #77758d; }
+.hero-chart-column strong { color: #4e496d; }
+
+.chart-focus-dialog h2,
+.chart-focus-related h3 { color: #4e496d; }
+.chart-focus-dialog > p,
+.chart-focus-related li { color: #77758d; }
+.chart-focus-selection {
+  border-color: #e7e1fa;
+  background: #f8f6ff;
+}
+.chart-focus-selection-heading { color: #4e496d; }
+.chart-focus-selection-heading > span:last-child { color: #5f4ac0; }
+.chart-focus-track { background: #e9e5f4; }
