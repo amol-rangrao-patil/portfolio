@@ -259,10 +259,6 @@ export function Dashboard() {
   const [milestoneFilter, setMilestoneFilter] = useState<MilestoneFilter>("All milestones");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
-  const [heroPalette] = useState(() => {
-    const palettes = ["hero-palette-blue", "hero-palette-cyan", "hero-palette-violet", "hero-palette-ice"];
-    return palettes[Math.floor(Math.random() * palettes.length)];
-  });
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -635,21 +631,7 @@ export function Dashboard() {
         <div className="dashboard-content">
           <section id="overview" className="welcome-section dashboard-section">
             <div className="welcome-copy">
-              <h1 className={`hero-title ${heroPalette}`} aria-label="Amol Patil">
-                <span className="hero-first-name">
-                  {"Amol".split("").map((letter, index) => (
-                    <span className="hero-name-letter" key={index} style={{ animationDelay: `${index * 85}ms` }}>{letter}</span>
-                  ))}
-                </span>{" "}
-                <span className="hero-last-name">
-                  {"Patil".split("").map((letter, index) => (
-                    <span className="hero-name-letter" key={index} style={{ animationDelay: `${420 + index * 85}ms` }}>{letter}</span>
-                  ))}
-                </span>
-                <span className="hero-name-dots" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((dot) => <span className="hero-name-dot" key={dot}>.</span>)}
-                </span>
-              </h1>
+              <h1 className="hero-title hero-title-static" aria-label="Amol Patil">Amol Patil</h1>
               <p className="welcome-role">Data Analyst</p>
               <h2 className="welcome-tagline">Turning Complex Data into Clear, Actionable Business Decisions</h2>
               <p className="welcome-description">
