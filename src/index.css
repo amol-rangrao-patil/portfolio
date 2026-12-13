@@ -5122,3 +5122,35 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Hover-only interaction for the existing Amol Patil lettering. */
+.hero-title .hero-first-name .hero-name-letter,
+.hero-title .hero-last-name .hero-name-letter {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition:
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    filter 220ms ease,
+    text-shadow 220ms ease;
+  cursor: default;
+}
+
+.hero-title .hero-first-name .hero-name-letter:hover,
+.hero-title .hero-last-name .hero-name-letter:hover {
+  transform: translateY(-4px) scale(1.07);
+  filter: brightness(1.12) drop-shadow(0 5px 8px rgba(37, 140, 242, .28));
+  text-shadow: 0 4px 14px rgba(37, 140, 242, .22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-first-name .hero-name-letter,
+  .hero-title .hero-last-name .hero-name-letter {
+    transition: none;
+  }
+  .hero-title .hero-first-name .hero-name-letter:hover,
+  .hero-title .hero-last-name .hero-name-letter:hover {
+    transform: none;
+    filter: brightness(1.08);
+  }
+}
