@@ -5527,8 +5527,8 @@ body,
   animation:
     amol-rise-glass 780ms cubic-bezier(.2,.75,.25,1) both,
     amol-glass-shimmer 4.2s 850ms ease-in-out infinite alternate !important;
-  animation-delay: var(--letter-delay, 0ms), 850ms !important;
-  will-change: transform, opacity, filter;
+  top: 18px;
+  will-change: top, transform, opacity, filter;
 }
 
 .hero-title .hero-name-letter:hover {
@@ -5556,8 +5556,8 @@ body,
 }
 
 @keyframes amol-rise-glass {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; top: 25px; }
+  to { opacity: 1; top: 0; }
 }
 
 @keyframes amol-glass-shimmer {
