@@ -173,29 +173,35 @@ export function Navbar() {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-semibold tracking-wide transition-all group rounded-xl whitespace-nowrap",
-                  isActive 
-                    ? "text-primary bg-primary/[0.09] ring-1 ring-primary/20 shadow-[0_4px_18px_rgba(59,130,246,0.12)]" 
-                    : "text-muted-foreground hover:text-primary hover:bg-primary/[0.06]"
+                  "relative px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-semibold tracking-wide transition-colors duration-300 group whitespace-nowrap",
+                  isActive
+                    ? "text-primary"
+                    : "text-muted-foreground hover:text-primary"
                 )}
               >
-                <span className="relative z-10">{item.name}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="nav-underline"
-                    className="absolute inset-0 -z-10 bg-primary/10 rounded-lg"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {!isActive && (
-                  <span className="absolute inset-0 -z-10 bg-primary/5 scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-lg" />
-                )}
+                <span className={cn(
+                  "relative z-10 transition-all duration-300",
+                  isActive && "bg-gradient-to-r from-primary via-cyan-500 to-amber-400 bg-clip-text text-transparent drop-shadow-[0_2px_8px_rgba(34,211,238,0.22)]"
+                )}>{item.name}</span>
+                <motion.span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute left-1/2 -bottom-0.5 h-[2px] -translate-x-1/2 rounded-full bg-gradient-to-r from-primary via-cyan-400 to-amber-400 transition-[width,opacity] duration-300",
+                    isActive
+                      ? "w-[calc(100%-12px)] opacity-100 shadow-[0_0_10px_rgba(34,211,238,0.65)]"
+                      : "w-0 opacity-0 group-hover:w-[calc(100%-12px)] group-hover:opacity-70"
+                  )}
+                  animate={isActive ? { scaleX: [0.72, 1], opacity: [0.65, 1] } : { scaleX: 1, opacity: 0 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                />
                 {isActive && (
                   <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-x-2 -bottom-1 h-[2px] rounded-full bg-gradient-to-r from-primary via-cyan-400 to-amber-400 shadow-[0_0_8px_rgba(34,211,238,0.55)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    aria-hidden="true"
+                    layoutId="nav-active-dot"
+                    className="absolute -top-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
                   />
                 )}
               </motion.a>
