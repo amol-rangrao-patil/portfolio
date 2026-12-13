@@ -259,6 +259,10 @@ export function Dashboard() {
   const [milestoneFilter, setMilestoneFilter] = useState<MilestoneFilter>("All milestones");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
+  const [heroPalette] = useState(() => {
+    const palettes = ["hero-palette-blue", "hero-palette-cyan", "hero-palette-violet", "hero-palette-ice"];
+    return palettes[Math.floor(Math.random() * palettes.length)];
+  });
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -631,7 +635,7 @@ export function Dashboard() {
         <div className="dashboard-content">
           <section id="overview" className="welcome-section dashboard-section">
             <div className="welcome-copy">
-              <h1 className="hero-title" aria-label="Amol Patil">
+              <h1 className={`hero-title ${heroPalette}`} aria-label="Amol Patil">
                 <span className="hero-first-name">
                   {"Amol".split("").map((letter, index) => (
                     <span className="hero-name-letter" key={index} style={{ animationDelay: `${index * 85}ms` }}>{letter}</span>
