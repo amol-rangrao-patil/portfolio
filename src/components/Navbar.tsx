@@ -6,6 +6,7 @@ import { cn } from "../lib/utils";
 const NAV_ITEMS = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
+  { name: "Data Science", href: "#analytics" },
   { name: "Education", href: "#education" },
   { name: "Hobbies", href: "#hobbies" },
   { name: "Projects", href: "#projects" },
