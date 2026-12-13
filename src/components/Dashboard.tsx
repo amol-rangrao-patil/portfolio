@@ -646,16 +646,7 @@ export function Dashboard() {
                   {[0, 1, 2, 3, 4].map((dot) => <span className="hero-name-dot" key={dot}>.</span>)}
                 </span>
               </h1>
-              <p className="welcome-role" aria-label="Data Analyst">
-                {"Data Analyst".split("").map((letter, index) => (
-                  <span
-                    className={letter === " " ? "role-letter role-space" : "role-letter"}
-                    key={index}
-                    style={{ animationDelay: `${650 + index * 75}ms` }}
-                    aria-hidden="true"
-                  >{letter === " " ? "\u00a0" : letter}</span>
-                ))}
-              </p>
+              <p className="welcome-role">Data Analyst</p>
               <h2 className="welcome-tagline">Turning Complex Data into Clear, Actionable Business Decisions</h2>
               <p className="welcome-description">
                 I specialize in transforming messy, raw datasets into structured insights, automated dashboards, and data-driven strategies that drive measurable business growth.
