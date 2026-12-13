@@ -5323,3 +5323,72 @@ body,
     animation: none !important;
   }
 }
+
+
+/* Final active navigation treatment — no pill/box, only a clear animated marker */
+.topbar .topbar-nav .topbar-nav-link {
+  position: relative;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+.topbar .topbar-nav .topbar-nav-link::before {
+  display: none !important;
+  content: none !important;
+}
+.topbar .topbar-nav .topbar-nav-link:hover {
+  color: #087f73 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.topbar .topbar-nav .topbar-nav-link.topbar-nav-link-active {
+  gap: 7px;
+  color: #075e57 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-shadow: 0 2px 12px rgba(8,127,115,.18);
+}
+.topbar .topbar-nav .topbar-nav-link.topbar-nav-link-active::after {
+  right: 7px !important;
+  bottom: 1px !important;
+  left: 7px !important;
+  width: auto !important;
+  height: 3px !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg,#087f73 0%,#22b8a5 48%,#c39a55 100%) !important;
+  box-shadow: 0 0 7px rgba(8,127,115,.35), 0 0 14px rgba(34,184,165,.18) !important;
+  animation: nav-active-line-enter .38s cubic-bezier(.2,.8,.2,1) both, nav-active-line-glow 2.4s ease-in-out .38s infinite !important;
+}
+.topbar .topbar-nav .topbar-nav-link:not(.topbar-nav-link-active)::after {
+  right: 50% !important;
+  bottom: 1px !important;
+  left: 50% !important;
+  width: 0 !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,#087f73,#c39a55) !important;
+  transition: left .25s ease, right .25s ease, width .25s ease !important;
+}
+.topbar .topbar-nav .topbar-nav-link:not(.topbar-nav-link-active):hover::after {
+  right: 7px !important;
+  left: 7px !important;
+  width: auto !important;
+}
+@keyframes nav-active-line-enter {
+  from { opacity: 0; transform: scaleX(.25); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@keyframes nav-active-line-glow {
+  0%,100% { filter: brightness(1); }
+  50% { filter: brightness(1.28); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar .topbar-nav .topbar-nav-link::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
