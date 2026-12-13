@@ -5046,3 +5046,77 @@ body,
   object-position: center;
   background: transparent;
 }
+
+
+/* Chart motion: animate only the existing chart marks when their section appears */
+@keyframes portfolio-chart-bar-rise {
+  from { transform: scaleY(.08); opacity: .35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes portfolio-chart-bar-grow {
+  from { transform: scaleX(0); opacity: .4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes portfolio-chart-segment-reveal {
+  from { opacity: .15; transform: scale(.72); }
+  to { opacity: 1; transform: scale(1); }
+}
+#analytics.is-visible .project-donut-segment,
+#skills.is-visible .skill-donut-segment {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: portfolio-chart-segment-reveal 900ms cubic-bezier(.2,.8,.2,1) both;
+}
+#analytics.is-visible .project-donut-segment:nth-of-type(2),
+#skills.is-visible .skill-donut-segment:nth-of-type(2) { animation-delay: 70ms; }
+#analytics.is-visible .project-donut-segment:nth-of-type(3),
+#skills.is-visible .skill-donut-segment:nth-of-type(3) { animation-delay: 140ms; }
+#analytics.is-visible .project-donut-segment:nth-of-type(4),
+#skills.is-visible .skill-donut-segment:nth-of-type(4) { animation-delay: 210ms; }
+#analytics.is-visible .project-donut-segment:nth-of-type(5),
+#skills.is-visible .skill-donut-segment:nth-of-type(5) { animation-delay: 280ms; }
+#analytics.is-visible .project-donut-segment:nth-of-type(n+6),
+#skills.is-visible .skill-donut-segment:nth-of-type(n+6) { animation-delay: 350ms; }
+
+#analytics.is-visible .skill-distribution-bar,
+#skills.is-visible .skill-table-bar,
+#analytics.is-visible .achievement-distribution-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: portfolio-chart-bar-grow 1100ms cubic-bezier(.2,.8,.2,1) both;
+}
+#analytics.is-visible .skill-distribution-row:nth-child(2) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(2) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(2) .skill-table-bar { animation-delay: 80ms; }
+#analytics.is-visible .skill-distribution-row:nth-child(3) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(3) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(3) .skill-table-bar { animation-delay: 160ms; }
+#analytics.is-visible .skill-distribution-row:nth-child(4) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(4) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(4) .skill-table-bar { animation-delay: 240ms; }
+#analytics.is-visible .skill-distribution-row:nth-child(n+5) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(n+5) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(n+5) .skill-table-bar { animation-delay: 320ms; }
+
+#skills.is-visible .skill-column-fill {
+  transform: scaleY(.06);
+  transform-origin: center bottom;
+  animation: portfolio-chart-bar-rise 1050ms cubic-bezier(.2,.8,.2,1) both;
+}
+#skills.is-visible .skill-column-item:nth-child(2) .skill-column-fill { animation-delay: 70ms; }
+#skills.is-visible .skill-column-item:nth-child(3) .skill-column-fill { animation-delay: 140ms; }
+#skills.is-visible .skill-column-item:nth-child(4) .skill-column-fill { animation-delay: 210ms; }
+#skills.is-visible .skill-column-item:nth-child(5) .skill-column-fill { animation-delay: 280ms; }
+#skills.is-visible .skill-column-item:nth-child(n+6) .skill-column-fill { animation-delay: 350ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  #analytics.is-visible .project-donut-segment,
+  #skills.is-visible .skill-donut-segment,
+  #analytics.is-visible .skill-distribution-bar,
+  #skills.is-visible .skill-table-bar,
+  #analytics.is-visible .achievement-distribution-bar,
+  #skills.is-visible .skill-column-fill {
+    animation: none !important;
+    transform: none !important;
+  }
+}
