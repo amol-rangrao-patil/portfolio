@@ -6,7 +6,6 @@ import { cn } from "../lib/utils";
 const NAV_ITEMS = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Data Science", href: "#analytics" },
   { name: "Education", href: "#education" },
   { name: "Hobbies", href: "#hobbies" },
   { name: "Projects", href: "#projects" },
@@ -49,7 +48,7 @@ export function Navbar() {
   // Close mobile menu on resize if screen becomes large
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setIsOpen(false);
       }
     };
@@ -76,6 +75,11 @@ export function Navbar() {
         isScrolled ? "py-2 sm:py-3" : "py-4 sm:py-6"
       )}
     >
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-0 z-[60] h-[3px] w-full origin-left bg-gradient-to-r from-primary via-cyan-400 to-amber-400 shadow-[0_0_12px_rgba(34,211,238,0.55)]"
+        style={{ scaleX: scrollYProgress }}
+      />
       <motion.div
         layout
         className={cn(
@@ -128,6 +132,19 @@ export function Navbar() {
             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           </motion.div>
 
+          {/* Mini data-visualization signature */}
+          <div aria-hidden="true" className="hidden sm:flex h-9 w-11 items-end justify-center gap-1 rounded-xl border border-primary/20 bg-primary/5 px-2 py-1.5 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/10 transition-colors">
+            {[35, 62, 45, 88].map((height, index) => (
+              <motion.span
+                key={index}
+                className="w-1 rounded-full bg-gradient-to-t from-primary to-cyan-400"
+                style={{ height: `${height}%`, transformOrigin: "bottom" }}
+                animate={{ scaleY: [0.82, 1, 0.82] }}
+                transition={{ duration: 1.6 + index * 0.2, repeat: Infinity, ease: "easeInOut", delay: index * 0.12 }}
+              />
+            ))}
+          </div>
+
           {/* Text Label */}
           <motion.span
             initial={{ opacity: 0, x: -10 }}
@@ -157,10 +174,10 @@ export function Navbar() {
                   }
                 }}
                 className={cn(
-                  "px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-semibold tracking-wide transition-all relative group rounded-xl whitespace-nowrap",
+                  "relative px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-semibold tracking-wide transition-all group rounded-xl whitespace-nowrap",
                   isActive 
-                    ? "text-primary" 
-                    : "text-muted-foreground hover:text-primary"
+                    ? "text-primary bg-primary/[0.09] ring-1 ring-primary/20 shadow-[0_4px_18px_rgba(59,130,246,0.12)]" 
+                    : "text-muted-foreground hover:text-primary hover:bg-primary/[0.06]"
                 )}
               >
                 <span className="relative z-10">{item.name}</span>
@@ -177,7 +194,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-primary to-amber-400"
+                    className="absolute inset-x-2 -bottom-1 h-[2px] rounded-full bg-gradient-to-r from-primary via-cyan-400 to-amber-400 shadow-[0_0_8px_rgba(34,211,238,0.55)]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -188,7 +205,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center gap-3 sm:gap-4">
+        <div className="lg:hidden flex items-center gap-3 sm:gap-4">
           <motion.button
             onClick={() => setIsOpen(!isOpen)}
             whileHover={{ scale: 1.1 }}
@@ -248,9 +265,9 @@ export function Navbar() {
                         whileHover={{ x: 8 }}
                         whileTap={{ scale: 0.98 }}
                         className={cn(
-                          "flex items-center justify-between px-6 py-4 text-lg font-bold rounded-2xl transition-all border-2",
+                          "flex items-center justify-between px-5 py-3.5 text-base sm:text-lg font-bold rounded-2xl transition-all border",
                           isActive 
-                            ? "text-primary bg-primary/10 border-primary/30 shadow-lg shadow-primary/20" 
+                            ? "text-primary bg-gradient-to-r from-primary/15 via-cyan-400/10 to-transparent border-primary/30 shadow-lg shadow-primary/10" 
                             : "text-foreground border-transparent hover:text-primary hover:bg-white/5 hover:border-primary/20"
                         )}
                       >
