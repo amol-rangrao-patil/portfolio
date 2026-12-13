@@ -5620,3 +5620,102 @@ body,
     top: .2em;
   }
 }
+
+
+/* Final correction: make refresh palettes override every legacy fixed-blue rule. */
+.hero-title .hero-first-name .hero-name-letter,
+.hero-title .hero-last-name .hero-name-letter {
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    var(--hero-glass-c, #a7e4ff) 16%,
+    var(--hero-glass-b, #278cf2) 43%,
+    var(--hero-glass-a, #0758c9) 76%,
+    #f4fcff 100%
+  ) !important;
+  background-size: 220% 220% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .45px rgba(255,255,255,.58) !important;
+  color: transparent !important;
+  top: 0 !important;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) rotateX(-24deg) !important;
+  animation: amol-final-glass-enter 760ms cubic-bezier(.16,1,.3,1) both,
+             amol-final-glass-shine 3.6s 850ms ease-in-out infinite alternate !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.72))
+    drop-shadow(0 4px 7px color-mix(in srgb, var(--hero-glass-a) 32%, transparent))
+    drop-shadow(0 0 12px color-mix(in srgb, var(--hero-glass-b) 38%, transparent)) !important;
+  transition: filter 280ms ease, background-position 500ms ease, transform 280ms ease !important;
+}
+
+.hero-title .hero-name-letter:hover {
+  transform: translate3d(0, -4px, 0) scale(1.045) !important;
+  background-position: 100% 85% !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.9))
+    drop-shadow(0 5px 8px color-mix(in srgb, var(--hero-glass-a) 52%, transparent))
+    drop-shadow(0 0 17px color-mix(in srgb, var(--hero-glass-b) 68%, transparent)) !important;
+}
+
+.hero-title .hero-name-dots {
+  display: inline-flex !important;
+  position: relative !important;
+  top: .48em !important;
+  vertical-align: baseline !important;
+  gap: .045em !important;
+  margin-left: .055em !important;
+  line-height: 1 !important;
+}
+
+.hero-title .hero-name-dots .hero-name-dot {
+  position: relative !important;
+  top: 0 !important;
+  display: inline-block !important;
+  color: var(--hero-glass-b, #278cf2) !important;
+  -webkit-text-fill-color: var(--hero-glass-b, #278cf2) !important;
+  opacity: .78;
+  transform: translateY(3px) scale(.92) !important;
+  animation: amol-final-dot-pulse 1.7s ease-in-out infinite !important;
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--hero-glass-b) 65%, transparent),
+    0 0 13px color-mix(in srgb, var(--hero-glass-c) 52%, transparent) !important;
+}
+
+.hero-title .hero-name-dots .hero-name-dot:nth-child(1) { animation-delay: 0ms !important; }
+.hero-title .hero-name-dots .hero-name-dot:nth-child(2) { animation-delay: 100ms !important; }
+.hero-title .hero-name-dots .hero-name-dot:nth-child(3) { animation-delay: 200ms !important; }
+.hero-title .hero-name-dots .hero-name-dot:nth-child(4) { animation-delay: 300ms !important; }
+.hero-title .hero-name-dots .hero-name-dot:nth-child(5) { animation-delay: 400ms !important; }
+
+@keyframes amol-final-glass-enter {
+  from { opacity: 0; transform: translate3d(0, 20px, 0) rotateX(-24deg); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+}
+
+@keyframes amol-final-glass-shine {
+  from { background-position: 5% 15%; }
+  to { background-position: 95% 85%; }
+}
+
+@keyframes amol-final-dot-pulse {
+  0%, 100% { opacity: .68; transform: translateY(3px) scale(.9) !important; }
+  50% { opacity: 1; transform: translateY(5px) scale(1.12) !important; }
+}
+
+@media (max-width: 600px) {
+  .hero-title .hero-name-dots { top: .42em !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-first-name .hero-name-letter,
+  .hero-title .hero-last-name .hero-name-letter,
+  .hero-title .hero-name-dots .hero-name-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
