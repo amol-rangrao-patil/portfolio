@@ -5488,3 +5488,94 @@ body,
   -webkit-text-fill-color: #278cf2 !important;
   text-shadow: 0 0 8px rgba(39,140,242,.35);
 }
+
+
+/* Glass signature finish: the whole name shares one palette per page refresh. */
+.hero-title.hero-palette-blue { --hero-glass-a: #0758c9; --hero-glass-b: #278cf2; --hero-glass-c: #a7e4ff; }
+.hero-title.hero-palette-cyan { --hero-glass-a: #087f9b; --hero-glass-b: #27c2df; --hero-glass-c: #c0f7ff; }
+.hero-title.hero-palette-violet { --hero-glass-a: #5944c8; --hero-glass-b: #8b72f5; --hero-glass-c: #d9d0ff; }
+.hero-title.hero-palette-ice { --hero-glass-a: #176aa8; --hero-glass-b: #48b7e8; --hero-glass-c: #e0f8ff; }
+
+.hero-title .hero-first-name,
+.hero-title .hero-last-name {
+  perspective: 700px;
+}
+
+.hero-title .hero-name-letter {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    155deg,
+    #ffffff 0%,
+    var(--hero-glass-c, #a7e4ff) 13%,
+    var(--hero-glass-b, #278cf2) 38%,
+    var(--hero-glass-a, #0758c9) 72%,
+    #eafaff 100%
+  ) !important;
+  background-size: 180% 180% !important;
+  background-position: 15% 20%;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: .35px rgba(255,255,255,.48);
+  text-shadow: none !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.5))
+    drop-shadow(0 3px 5px color-mix(in srgb, var(--hero-glass-a, #0758c9) 28%, transparent))
+    drop-shadow(0 0 9px color-mix(in srgb, var(--hero-glass-b, #278cf2) 30%, transparent)) !important;
+  transition: filter 280ms ease, background-position 500ms ease, transform 280ms ease !important;
+  animation:
+    amol-rise-glass 780ms cubic-bezier(.2,.75,.25,1) both,
+    amol-glass-shimmer 4.2s 850ms ease-in-out infinite alternate !important;
+  animation-delay: var(--letter-delay, 0ms), 850ms !important;
+  will-change: transform, opacity, filter;
+}
+
+.hero-title .hero-name-letter:hover {
+  transform: translateY(-4px) scale(1.045) !important;
+  background-position: 100% 80% !important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.8))
+    drop-shadow(0 4px 7px color-mix(in srgb, var(--hero-glass-a, #0758c9) 48%, transparent))
+    drop-shadow(0 0 15px color-mix(in srgb, var(--hero-glass-b, #278cf2) 65%, transparent))
+    drop-shadow(0 0 24px color-mix(in srgb, var(--hero-glass-c, #a7e4ff) 42%, transparent)) !important;
+}
+
+.hero-title .hero-name-dot {
+  color: var(--hero-glass-b, #278cf2) !important;
+  -webkit-text-fill-color: var(--hero-glass-b, #278cf2) !important;
+  text-shadow:
+    0 0 5px color-mix(in srgb, var(--hero-glass-b, #278cf2) 60%, transparent),
+    0 0 12px color-mix(in srgb, var(--hero-glass-c, #a7e4ff) 40%, transparent) !important;
+  transition: transform 260ms ease, text-shadow 260ms ease !important;
+}
+
+.hero-title .hero-name-dots:hover .hero-name-dot {
+  transform: translateY(-3px) !important;
+  text-shadow: 0 0 8px var(--hero-glass-b, #278cf2), 0 0 18px var(--hero-glass-c, #a7e4ff) !important;
+}
+
+@keyframes amol-rise-glass {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes amol-glass-shimmer {
+  from {
+    background-position: 10% 20%;
+    filter: drop-shadow(0 1px 0 rgba(255,255,255,.45)) drop-shadow(0 3px 5px color-mix(in srgb, var(--hero-glass-a, #0758c9) 22%, transparent)) drop-shadow(0 0 7px color-mix(in srgb, var(--hero-glass-b, #278cf2) 22%, transparent));
+  }
+  to {
+    background-position: 95% 85%;
+    filter: drop-shadow(0 1px 0 rgba(255,255,255,.72)) drop-shadow(0 3px 7px color-mix(in srgb, var(--hero-glass-a, #0758c9) 34%, transparent)) drop-shadow(0 0 13px color-mix(in srgb, var(--hero-glass-b, #278cf2) 40%, transparent));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-name-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
