@@ -5264,3 +5264,15 @@ body,
 @media (max-width: 600px) {
   .welcome-copy .welcome-role { margin-bottom: 19px; }
 }
+
+
+/* Keep the hero name crisp and black while the pointer is over it. */
+.hero-title:hover .hero-first-name .hero-name-letter,
+.hero-title:hover .hero-last-name .hero-name-letter,
+.hero-title .hero-first-name .hero-name-letter:hover,
+.hero-title .hero-last-name .hero-name-letter:hover {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  filter: none !important;
+  text-shadow: 0 1px 2px rgba(255,255,255,.72);
+}
