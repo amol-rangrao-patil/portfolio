@@ -5214,3 +5214,33 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Make row-based chart bars respond reliably to row hover */
+#analytics .skill-distribution-row:hover .skill-distribution-bar,
+#analytics .achievement-distribution-row:hover .achievement-distribution-bar,
+#skills .skill-table tbody tr:hover .skill-table-bar {
+  animation: none !important;
+  transform: scaleX(1) !important;
+  filter: brightness(1.08);
+}
+
+#analytics .skill-distribution-row,
+#analytics .achievement-distribution-row,
+#skills .skill-table tbody tr {
+  cursor: pointer;
+}
+
+#analytics .skill-distribution-row .skill-distribution-bar,
+#analytics .achievement-distribution-row .achievement-distribution-bar,
+#skills .skill-table tbody tr .skill-table-bar {
+  transition: transform 650ms cubic-bezier(.2,.75,.25,1), filter 450ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #analytics .skill-distribution-row .skill-distribution-bar,
+  #analytics .achievement-distribution-row .achievement-distribution-bar,
+  #skills .skill-table tbody tr .skill-table-bar {
+    transition: none !important;
+  }
+}
