@@ -5440,3 +5440,51 @@ body,
     filter: drop-shadow(0 0 5px rgba(37,140,242,.3)) !important;
   }
 }
+
+
+/* Fix doubled hero lettering: keep gradients/glow on each letter only,
+   never paint a second copy from the parent name spans. */
+.hero-title .hero-first-name,
+.hero-title .hero-last-name {
+  background: none !important;
+  background-image: none !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+.hero-title .hero-first-name .hero-name-letter,
+.hero-title .hero-last-name .hero-name-letter {
+  color: transparent !important;
+  background: linear-gradient(110deg, #0758c9 0%, #1678e8 38%, #42aaff 72%, #8bdcff 100%) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  animation:
+    amol-rise-blue 780ms cubic-bezier(.2,.75,.25,1) both,
+    amol-blue-glow 2.4s 900ms ease-in-out infinite alternate !important;
+}
+
+.hero-title .hero-first-name .hero-name-letter {
+  filter: drop-shadow(0 2px 5px rgba(22,120,232,.16));
+}
+
+.hero-title .hero-last-name .hero-name-letter {
+  filter: drop-shadow(0 2px 6px rgba(22,120,232,.2));
+}
+
+.hero-title .hero-name-dots {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+
+.hero-title .hero-name-dot {
+  color: #278cf2 !important;
+  -webkit-text-fill-color: #278cf2 !important;
+  text-shadow: 0 0 8px rgba(39,140,242,.35);
+}
