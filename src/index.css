@@ -5392,3 +5392,20 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Improve navbar label readability */
+@media (min-width: 901px) {
+  .topbar .topbar-nav .topbar-nav-link {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .01em;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 900px) {
+  .topbar .topbar-nav .topbar-nav-link {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+  }
+}
