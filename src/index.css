@@ -5124,20 +5124,22 @@ body,
 }
 
 
-/* Layout-safe hover accent for the existing hero-name letters. */
+//* Per-letter hover highlight without changing the original name layout. */
 .hero-title .hero-first-name .hero-name-letter,
 .hero-title .hero-last-name .hero-name-letter {
   display: inline;
   letter-spacing: inherit;
   vertical-align: baseline;
-  transition: text-shadow 220ms ease, filter 220ms ease;
+  transition: text-shadow 180ms ease, filter 180ms ease, color 180ms ease;
   cursor: default;
 }
 
 .hero-title .hero-first-name .hero-name-letter:hover,
 .hero-title .hero-last-name .hero-name-letter:hover {
-  text-shadow: 0 0 10px rgba(8, 127, 115, .28);
-  filter: brightness(1.12);
+  color: #16b9a6 !important;
+  -webkit-text-fill-color: #16b9a6 !important;
+  text-shadow: 0 0 5px rgba(22, 185, 166, .55), 0 0 16px rgba(22, 185, 166, .42);
+  filter: drop-shadow(0 0 7px rgba(22, 185, 166, .55));
 }
 
 @media (prefers-reduced-motion: reduce) {
