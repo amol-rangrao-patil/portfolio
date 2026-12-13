@@ -5120,3 +5120,46 @@ body,
     transform: none !important;
   }
 }
+
+
+/* Stronger chart entrance motion */
+@keyframes chart-donut-draw-in { from { stroke-width: 2; opacity: .15; } to { stroke-width: 15; opacity: 1; } }
+@keyframes chart-bar-fill-in { from { transform: scaleX(0); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes chart-column-rise-in { from { transform: scaleY(.02); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
+#analytics.is-visible .project-donut-segment,
+#skills.is-visible .skill-donut-segment {
+  transform: none !important;
+  animation: chart-donut-draw-in 950ms cubic-bezier(.18,.75,.25,1) both !important;
+}
+#analytics.is-visible .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-bar,
+#skills.is-visible .skill-table-bar {
+  animation: chart-bar-fill-in 1150ms cubic-bezier(.18,.75,.25,1) both !important;
+}
+#skills.is-visible .skill-column-fill {
+  animation: chart-column-rise-in 1150ms cubic-bezier(.18,.75,.25,1) both !important;
+}
+#analytics.is-visible .project-donut-segment:nth-of-type(2),
+#skills.is-visible .skill-donut-segment:nth-of-type(2),
+#analytics.is-visible .skill-distribution-row:nth-child(2) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(2) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(2) .skill-table-bar,
+#skills.is-visible .skill-column-item:nth-child(2) .skill-column-fill { animation-delay: 90ms !important; }
+#analytics.is-visible .project-donut-segment:nth-of-type(3),
+#skills.is-visible .skill-donut-segment:nth-of-type(3),
+#analytics.is-visible .skill-distribution-row:nth-child(3) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(3) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(3) .skill-table-bar,
+#skills.is-visible .skill-column-item:nth-child(3) .skill-column-fill { animation-delay: 180ms !important; }
+#analytics.is-visible .project-donut-segment:nth-of-type(4),
+#skills.is-visible .skill-donut-segment:nth-of-type(4),
+#analytics.is-visible .skill-distribution-row:nth-child(4) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(4) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(4) .skill-table-bar,
+#skills.is-visible .skill-column-item:nth-child(4) .skill-column-fill { animation-delay: 270ms !important; }
+#analytics.is-visible .project-donut-segment:nth-of-type(n+5),
+#skills.is-visible .skill-donut-segment:nth-of-type(n+5),
+#analytics.is-visible .skill-distribution-row:nth-child(n+5) .skill-distribution-bar,
+#analytics.is-visible .achievement-distribution-row:nth-child(n+5) .achievement-distribution-bar,
+#skills.is-visible .skill-table tbody tr:nth-child(n+5) .skill-table-bar,
+#skills.is-visible .skill-column-item:nth-child(n+5) .skill-column-fill { animation-delay: 360ms !important; }
