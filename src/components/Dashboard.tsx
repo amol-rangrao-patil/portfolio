@@ -632,6 +632,29 @@ export function Dashboard() {
           <section id="overview" className="welcome-section dashboard-section">
             <div className="welcome-copy">
               <h1 className="hero-title" aria-label="Amol Patil">
+                <span className="hero-data-visuals" aria-hidden="true">
+                  <svg className="hero-data-chart hero-data-chart-line" viewBox="0 0 260 112">
+                    <path className="hero-chart-grid" d="M8 20H252 M8 52H252 M8 84H252" />
+                    <path className="hero-chart-line-path" d="M8 82 L42 67 L76 74 L111 39 L145 51 L181 22 L216 34 L252 9" />
+                    <path className="hero-chart-area" d="M8 82 L42 67 L76 74 L111 39 L145 51 L181 22 L216 34 L252 9 V104 H8Z" />
+                    <circle cx="181" cy="22" r="4" className="hero-chart-point" />
+                    <circle cx="252" cy="9" r="4" className="hero-chart-point" />
+                  </svg>
+                  <svg className="hero-data-chart hero-data-chart-bars" viewBox="0 0 150 112">
+                    <path className="hero-chart-grid" d="M5 20H145 M5 52H145 M5 84H145" />
+                    <rect x="13" y="58" width="15" height="42" rx="4" />
+                    <rect x="39" y="39" width="15" height="61" rx="4" />
+                    <rect x="65" y="22" width="15" height="78" rx="4" />
+                    <rect x="91" y="46" width="15" height="54" rx="4" />
+                    <rect x="117" y="12" width="15" height="88" rx="4" />
+                  </svg>
+                  <svg className="hero-data-chart hero-data-chart-donut" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="34" className="hero-donut-track" />
+                    <circle cx="50" cy="50" r="34" className="hero-donut-segment hero-donut-one" />
+                    <circle cx="50" cy="50" r="34" className="hero-donut-segment hero-donut-two" />
+                    <circle cx="50" cy="50" r="34" className="hero-donut-segment hero-donut-three" />
+                  </svg>
+                </span>
                 <span className="hero-first-name">
                   {"Amol".split("").map((letter, index) => (
                     <span className="hero-name-letter" key={index} style={{ animationDelay: `${index * 85}ms` }}>{letter}</span>
