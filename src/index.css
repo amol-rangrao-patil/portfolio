@@ -5214,3 +5214,86 @@ body,
   }
   .hero-title::after { animation: none !important; }
 }
+
+
+/* Definitive hero-name animation: disable legacy parent reveal effects that
+   were clipping/overriding the individual letter animations. */
+.hero-title .hero-first-name,
+.hero-title .hero-last-name {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+  clip-path: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+.hero-title .hero-first-name { color: #087f73 !important; }
+.hero-title .hero-last-name { color: #24364d !important; }
+
+.hero-title .hero-name-letter {
+  display: inline-block !important;
+  position: relative;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) rotateX(-48deg) scale(.94);
+  transform-origin: 50% 100%;
+  background: linear-gradient(135deg, #087f73 0%, #18a999 42%, #58b9d2 72%, #c39a55 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 12px rgba(8,127,115,.16));
+  animation: hero-letter-arrive-final 820ms cubic-bezier(.16,1,.3,1) both !important;
+  will-change: transform, opacity, filter;
+}
+
+.hero-title .hero-last-name .hero-name-letter {
+  background-image: linear-gradient(135deg, #24364d 0%, #526d8a 52%, #c39a55 100%);
+  filter: drop-shadow(0 5px 12px rgba(36,54,77,.15));
+}
+
+@keyframes hero-letter-arrive-final {
+  0% { opacity: 0; transform: translate3d(0,20px,0) rotateX(-48deg) scale(.94); }
+  65% { opacity: 1; transform: translate3d(0,-4px,0) rotateX(6deg) scale(1.025); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotateX(0) scale(1); }
+}
+
+/* Small animated analytics signature beside the name; no layout changes below it. */
+.hero-title::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: -7px;
+  width: 82px;
+  height: 27px;
+  pointer-events: none;
+  opacity: .82;
+  background:
+    linear-gradient(to top, #12a594 0 56%, transparent 56%) 0 100% / 6px 100% no-repeat,
+    linear-gradient(to top, #3978f6 0 92%, transparent 92%) 12px 100% / 6px 100% no-repeat,
+    linear-gradient(to top, #a16bf2 0 43%, transparent 43%) 24px 100% / 6px 100% no-repeat,
+    linear-gradient(to top, #f4b740 0 76%, transparent 76%) 36px 100% / 6px 100% no-repeat,
+    linear-gradient(to top, #65c98d 0 62%, transparent 62%) 48px 100% / 6px 100% no-repeat,
+    linear-gradient(to top, #ef8b55 0 100%, transparent 100%) 60px 100% / 6px 100% no-repeat;
+  border-bottom: 1px solid rgba(57,120,246,.24);
+  animation: hero-analytics-bars-final 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes hero-analytics-bars-final {
+  from { opacity: .48; transform: translateY(2px) scaleY(.82); filter: saturate(.8); }
+  to { opacity: .95; transform: translateY(-1px) scaleY(1); filter: saturate(1.25); }
+}
+
+@media (max-width: 600px) {
+  .hero-title::after { width: 58px; height: 19px; right: 0; bottom: -5px; background-size: 5px 100%,5px 100%,5px 100%,5px 100%,5px 100%,5px 100%; background-position: 0 100%,9px 100%,18px 100%,27px 100%,36px 100%,45px 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-name-letter { opacity: 1 !important; transform: none !important; animation: none !important; will-change: auto; }
+  .hero-title::after { animation: none !important; }
+}
