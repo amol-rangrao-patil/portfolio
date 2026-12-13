@@ -5226,3 +5226,41 @@ body,
   .hero-title .hero-data-visuals,
   .hero-title .hero-name-letter { transition: none !important; }
 }
+
+
+/* Hero heading hierarchy and high-contrast name colour over chart visuals */
+.welcome-copy .hero-title {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 10px;
+}
+.welcome-copy .welcome-role {
+  display: block;
+  position: relative;
+  z-index: 1;
+  clear: both;
+  width: fit-content;
+  margin: 0 0 23px;
+  line-height: 1.45;
+}
+.hero-title .hero-first-name,
+.hero-title .hero-last-name {
+  background: linear-gradient(105deg,#1747d1 0%,#6548e8 42%,#b43dd0 72%,#e05b9b 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #6548e8 !important;
+  filter: drop-shadow(0 2px 1px rgba(255,255,255,.8)) drop-shadow(0 5px 12px rgba(66,69,190,.22));
+}
+.hero-title .hero-first-name .hero-name-letter,
+.hero-title .hero-last-name .hero-name-letter {
+  -webkit-text-fill-color: transparent;
+}
+.hero-title:hover .hero-first-name,
+.hero-title:hover .hero-last-name {
+  filter: drop-shadow(0 2px 1px rgba(255,255,255,.65)) drop-shadow(0 5px 14px rgba(66,69,190,.18));
+}
+@media (max-width: 600px) {
+  .welcome-copy .welcome-role { margin-bottom: 19px; }
+}
