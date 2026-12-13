@@ -110,6 +110,20 @@ function AnalyticsLoader() {
           <span className="loader-chip loader-chip-one">SQL</span>
           <span className="loader-chip loader-chip-two">AI INSIGHTS</span>
         </div>
+        <div className="loader-mini-charts" aria-hidden="true">
+          <div className="loader-mini-card loader-mini-line">
+            <span className="loader-mini-label">LIVE TRENDS</span>
+            <svg viewBox="0 0 100 36"><path className="mini-line-fill" d="M2 29 C15 24 17 26 27 18 S43 23 54 13 S71 17 80 8 S91 10 98 3 L98 36 L2 36Z" /><path className="mini-line" d="M2 29 C15 24 17 26 27 18 S43 23 54 13 S71 17 80 8 S91 10 98 3" /><circle cx="98" cy="3" r="2.5" className="mini-dot" /></svg>
+          </div>
+          <div className="loader-mini-card loader-mini-donut">
+            <span className="loader-mini-label">ANALYTICS</span>
+            <svg viewBox="0 0 44 44"><circle className="mini-donut-track" cx="22" cy="22" r="16" /><circle className="mini-donut-value" cx="22" cy="22" r="16" /></svg>
+          </div>
+          <div className="loader-mini-card loader-mini-columns">
+            <span className="loader-mini-label">PERFORMANCE</span>
+            <svg viewBox="0 0 100 36"><rect x="5" y="21" width="8" height="13" rx="2" /><rect x="20" y="14" width="8" height="20" rx="2" /><rect x="35" y="18" width="8" height="16" rx="2" /><rect x="50" y="8" width="8" height="26" rx="2" /><rect x="65" y="12" width="8" height="22" rx="2" /><rect x="80" y="3" width="8" height="31" rx="2" /></svg>
+          </div>
+        </div>
         <p className="loader-overline">DATA • INSIGHTS • IMPACT</p>
         <h1 className="loader-name"><span>AMOL</span> PATIL</h1>
         <p className="loader-role">DATA ANALYST</p>
