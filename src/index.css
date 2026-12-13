@@ -5048,259 +5048,54 @@ body,
 }
 
 
-/* Chart motion: animate only the existing chart marks when their section appears */
-@keyframes portfolio-chart-bar-rise {
-  from { transform: scaleY(.08); opacity: .35; }
-  to { transform: scaleY(1); opacity: 1; }
-}
-@keyframes portfolio-chart-bar-grow {
-  from { transform: scaleX(0); opacity: .4; }
-  to { transform: scaleX(1); opacity: 1; }
-}
-@keyframes portfolio-chart-segment-reveal {
-  from { opacity: .15; transform: scale(.72); }
-  to { opacity: 1; transform: scale(1); }
-}
-#analytics.is-visible .project-donut-segment,
-#skills.is-visible .skill-donut-segment {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: portfolio-chart-segment-reveal 900ms cubic-bezier(.2,.8,.2,1) both;
-}
-#analytics.is-visible .project-donut-segment:nth-of-type(2),
-#skills.is-visible .skill-donut-segment:nth-of-type(2) { animation-delay: 70ms; }
-#analytics.is-visible .project-donut-segment:nth-of-type(3),
-#skills.is-visible .skill-donut-segment:nth-of-type(3) { animation-delay: 140ms; }
-#analytics.is-visible .project-donut-segment:nth-of-type(4),
-#skills.is-visible .skill-donut-segment:nth-of-type(4) { animation-delay: 210ms; }
-#analytics.is-visible .project-donut-segment:nth-of-type(5),
-#skills.is-visible .skill-donut-segment:nth-of-type(5) { animation-delay: 280ms; }
-#analytics.is-visible .project-donut-segment:nth-of-type(n+6),
-#skills.is-visible .skill-donut-segment:nth-of-type(n+6) { animation-delay: 350ms; }
 
-#analytics.is-visible .skill-distribution-bar,
-#skills.is-visible .skill-table-bar,
-#analytics.is-visible .achievement-distribution-bar {
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: portfolio-chart-bar-grow 1100ms cubic-bezier(.2,.8,.2,1) both;
-}
-#analytics.is-visible .skill-distribution-row:nth-child(2) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(2) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(2) .skill-table-bar { animation-delay: 80ms; }
-#analytics.is-visible .skill-distribution-row:nth-child(3) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(3) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(3) .skill-table-bar { animation-delay: 160ms; }
-#analytics.is-visible .skill-distribution-row:nth-child(4) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(4) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(4) .skill-table-bar { animation-delay: 240ms; }
-#analytics.is-visible .skill-distribution-row:nth-child(n+5) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(n+5) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(n+5) .skill-table-bar { animation-delay: 320ms; }
-
-#skills.is-visible .skill-column-fill {
-  transform: scaleY(.06);
-  transform-origin: center bottom;
-  animation: portfolio-chart-bar-rise 1050ms cubic-bezier(.2,.8,.2,1) both;
-}
-#skills.is-visible .skill-column-item:nth-child(2) .skill-column-fill { animation-delay: 70ms; }
-#skills.is-visible .skill-column-item:nth-child(3) .skill-column-fill { animation-delay: 140ms; }
-#skills.is-visible .skill-column-item:nth-child(4) .skill-column-fill { animation-delay: 210ms; }
-#skills.is-visible .skill-column-item:nth-child(5) .skill-column-fill { animation-delay: 280ms; }
-#skills.is-visible .skill-column-item:nth-child(n+6) .skill-column-fill { animation-delay: 350ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  #analytics.is-visible .project-donut-segment,
-  #skills.is-visible .skill-donut-segment,
-  #analytics.is-visible .skill-distribution-bar,
-  #skills.is-visible .skill-table-bar,
-  #analytics.is-visible .achievement-distribution-bar,
-  #skills.is-visible .skill-column-fill {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-
-/* Stronger chart entrance motion */
-@keyframes chart-donut-draw-in { from { stroke-width: 2; opacity: .15; } to { stroke-width: 15; opacity: 1; } }
-@keyframes chart-bar-fill-in { from { transform: scaleX(0); opacity: .25; } to { transform: scaleX(1); opacity: 1; } }
-@keyframes chart-column-rise-in { from { transform: scaleY(.02); opacity: .25; } to { transform: scaleY(1); opacity: 1; } }
-#analytics.is-visible .project-donut-segment,
-#skills.is-visible .skill-donut-segment {
-  transform: none !important;
-  animation: chart-donut-draw-in 950ms cubic-bezier(.18,.75,.25,1) both !important;
-}
-#analytics.is-visible .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-bar,
-#skills.is-visible .skill-table-bar {
-  animation: chart-bar-fill-in 1150ms cubic-bezier(.18,.75,.25,1) both !important;
-}
-#skills.is-visible .skill-column-fill {
-  animation: chart-column-rise-in 1150ms cubic-bezier(.18,.75,.25,1) both !important;
-}
-#analytics.is-visible .project-donut-segment:nth-of-type(2),
-#skills.is-visible .skill-donut-segment:nth-of-type(2),
-#analytics.is-visible .skill-distribution-row:nth-child(2) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(2) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(2) .skill-table-bar,
-#skills.is-visible .skill-column-item:nth-child(2) .skill-column-fill { animation-delay: 90ms !important; }
-#analytics.is-visible .project-donut-segment:nth-of-type(3),
-#skills.is-visible .skill-donut-segment:nth-of-type(3),
-#analytics.is-visible .skill-distribution-row:nth-child(3) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(3) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(3) .skill-table-bar,
-#skills.is-visible .skill-column-item:nth-child(3) .skill-column-fill { animation-delay: 180ms !important; }
-#analytics.is-visible .project-donut-segment:nth-of-type(4),
-#skills.is-visible .skill-donut-segment:nth-of-type(4),
-#analytics.is-visible .skill-distribution-row:nth-child(4) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(4) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(4) .skill-table-bar,
-#skills.is-visible .skill-column-item:nth-child(4) .skill-column-fill { animation-delay: 270ms !important; }
-#analytics.is-visible .project-donut-segment:nth-of-type(n+5),
-#skills.is-visible .skill-donut-segment:nth-of-type(n+5),
-#analytics.is-visible .skill-distribution-row:nth-child(n+5) .skill-distribution-bar,
-#analytics.is-visible .achievement-distribution-row:nth-child(n+5) .achievement-distribution-bar,
-#skills.is-visible .skill-table tbody tr:nth-child(n+5) .skill-table-bar,
-#skills.is-visible .skill-column-item:nth-child(n+5) .skill-column-fill { animation-delay: 360ms !important; }
-
-/* Hover-only chart interaction: grow from low to full value */
-#analytics .skill-distribution-bar,
-#analytics .achievement-distribution-bar,
-#skills .skill-table-bar,
-#skills .skill-column-fill {
-  transition: transform 650ms cubic-bezier(.2,.75,.25,1), filter 450ms ease !important;
-}
+/* Cursor-only chart interaction: animate only the item currently under the pointer */
 #analytics .skill-distribution-bar,
 #analytics .achievement-distribution-bar,
 #skills .skill-table-bar {
   transform: scaleX(.08);
   transform-origin: left center;
-  filter: brightness(.92);
+  transition: transform 700ms cubic-bezier(.16,1,.3,1), filter 450ms ease;
+  filter: brightness(.94);
 }
 #analytics .skill-distribution-row:hover .skill-distribution-bar,
 #analytics .achievement-distribution-row:hover .achievement-distribution-bar,
 #skills .skill-table tbody tr:hover .skill-table-bar {
   transform: scaleX(1);
-  filter: brightness(1.08);
+  filter: brightness(1.1) saturate(1.08);
 }
+
 #skills .skill-column-fill {
   transform: scaleY(.06);
   transform-origin: center bottom;
-  filter: brightness(.92);
+  transition: transform 760ms cubic-bezier(.16,1,.3,1), filter 450ms ease;
+  filter: brightness(.94);
 }
 #skills .skill-column-item:hover .skill-column-fill {
   transform: scaleY(1);
-  filter: brightness(1.08);
+  filter: brightness(1.1) saturate(1.08);
 }
-#analytics .project-donut-wrap svg,
-#skills .skill-donut-wrap svg {
-  transition: transform 700ms cubic-bezier(.2,.75,.25,1), filter 500ms ease !important;
-  transform: scale(.88);
-  filter: saturate(.85);
+
+/* Donut slices react individually; the rest of the chart stays still */
+#analytics .project-donut-segment,
+#skills .skill-donut-segment {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 420ms cubic-bezier(.16,1,.3,1), filter 420ms ease;
 }
-#analytics .project-donut-wrap:hover svg,
-#skills .skill-donut-wrap:hover svg {
-  transform: scale(1);
-  filter: saturate(1.12);
+#analytics .project-donut-segment:hover,
+#skills .skill-donut-segment:hover {
+  transform: scale(1.1);
+  filter: brightness(1.14) drop-shadow(0 2px 3px rgba(40,70,120,.22));
 }
+
 @media (prefers-reduced-motion: reduce) {
   #analytics .skill-distribution-bar,
   #analytics .achievement-distribution-bar,
   #skills .skill-table-bar,
   #skills .skill-column-fill,
-  #analytics .project-donut-wrap svg,
-  #skills .skill-donut-wrap svg {
+  #analytics .project-donut-segment,
+  #skills .skill-donut-segment {
     transition: none !important;
-  }
-}
-
-
-/* Make row-based chart bars respond reliably to row hover */
-#analytics .skill-distribution-row:hover .skill-distribution-bar,
-#analytics .achievement-distribution-row:hover .achievement-distribution-bar,
-#skills .skill-table tbody tr:hover .skill-table-bar {
-  animation: none !important;
-  transform: scaleX(1) !important;
-  filter: brightness(1.08);
-}
-
-#analytics .skill-distribution-row,
-#analytics .achievement-distribution-row,
-#skills .skill-table tbody tr {
-  cursor: pointer;
-}
-
-#analytics .skill-distribution-row .skill-distribution-bar,
-#analytics .achievement-distribution-row .achievement-distribution-bar,
-#skills .skill-table tbody tr .skill-table-bar {
-  transition: transform 650ms cubic-bezier(.2,.75,.25,1), filter 450ms ease !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #analytics .skill-distribution-row .skill-distribution-bar,
-  #analytics .achievement-distribution-row .achievement-distribution-bar,
-  #skills .skill-table tbody tr .skill-table-bar {
-    transition: none !important;
-  }
-}
-
-
-/* Refined hover motion: smooth fill, gentle overshoot, and a crisp highlight */
-@keyframes chart-row-bar-pop {
-  0% { transform: scaleX(.08); filter: brightness(.9) saturate(.9); }
-  72% { transform: scaleX(1.035); filter: brightness(1.16) saturate(1.12); }
-  100% { transform: scaleX(1); filter: brightness(1.08) saturate(1.05); }
-}
-@keyframes chart-column-bar-pop {
-  0% { transform: scaleY(.06); filter: brightness(.9) saturate(.9); }
-  72% { transform: scaleY(1.035); filter: brightness(1.16) saturate(1.12); }
-  100% { transform: scaleY(1); filter: brightness(1.08) saturate(1.05); }
-}
-#analytics .skill-distribution-row .skill-distribution-bar,
-#analytics .achievement-distribution-row .achievement-distribution-bar,
-#skills .skill-table tbody tr .skill-table-bar {
-  transition: transform 760ms cubic-bezier(.16,1,.3,1), filter 520ms ease !important;
-  will-change: transform, filter;
-}
-#analytics .skill-distribution-row:hover .skill-distribution-bar,
-#analytics .skill-distribution-row:focus-visible .skill-distribution-bar,
-#analytics .achievement-distribution-row:hover .achievement-distribution-bar,
-#analytics .achievement-distribution-row:focus-visible .achievement-distribution-bar,
-#skills .skill-table tbody tr:hover .skill-table-bar,
-#skills .skill-table tbody tr:focus-within .skill-table-bar {
-  animation: chart-row-bar-pop 820ms cubic-bezier(.16,1,.3,1) both !important;
-}
-#skills .skill-column-item .skill-column-fill {
-  transition: transform 820ms cubic-bezier(.16,1,.3,1), filter 520ms ease !important;
-  will-change: transform, filter;
-}
-#skills .skill-column-item:hover .skill-column-fill,
-#skills .skill-column-item:focus-within .skill-column-fill {
-  animation: chart-column-bar-pop 850ms cubic-bezier(.16,1,.3,1) both !important;
-}
-#analytics .project-donut-wrap svg,
-#skills .skill-donut-wrap svg {
-  transform-origin: center;
-  transition: transform 850ms cubic-bezier(.16,1,.3,1), filter 600ms ease !important;
-  will-change: transform, filter;
-}
-#analytics .project-donut-wrap:hover svg,
-#analytics .project-donut-wrap:focus-within svg,
-#skills .skill-donut-wrap:hover svg,
-#skills .skill-donut-wrap:focus-within svg {
-  transform: scale(1.035) rotate(3deg) !important;
-  filter: saturate(1.2) drop-shadow(0 5px 12px rgba(80, 140, 255, .2));
-}
-@media (prefers-reduced-motion: reduce) {
-  #analytics .skill-distribution-row .skill-distribution-bar,
-  #analytics .achievement-distribution-row .achievement-distribution-bar,
-  #skills .skill-table tbody tr .skill-table-bar,
-  #skills .skill-column-item .skill-column-fill,
-  #analytics .project-donut-wrap svg,
-  #skills .skill-donut-wrap svg {
-    animation: none !important;
-    transition: none !important;
-    will-change: auto;
   }
 }
