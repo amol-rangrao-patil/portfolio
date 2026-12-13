@@ -5122,9 +5122,7 @@ body,
     transition: none !important;
   }
 }
-
-
-//* Per-letter hover highlight without changing the original name layout. */
+/* Per-letter hover highlight without changing the original name layout. */
 .hero-title .hero-first-name .hero-name-letter,
 .hero-title .hero-last-name .hero-name-letter {
   display: inline;
@@ -5147,4 +5145,84 @@ body,
   .hero-title .hero-last-name .hero-name-letter {
     transition: none;
   }
+}
+
+
+/* Data-science chart backdrop for the hero name; interaction is scoped to the name only. */
+.hero-title {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+}
+.hero-title .hero-data-visuals {
+  position: absolute;
+  z-index: -1;
+  inset: -58px -54px -35px -42px;
+  display: block;
+  pointer-events: none;
+  opacity: .42;
+  filter: blur(2.8px);
+  transition: opacity 420ms ease, filter 420ms ease;
+}
+.hero-data-chart { position: absolute; overflow: visible; }
+.hero-data-chart-line { width: 230px; height: 100px; top: -15px; left: 18px; }
+.hero-data-chart-bars { width: 126px; height: 96px; right: -14px; bottom: -12px; }
+.hero-data-chart-donut { width: 88px; height: 88px; left: -22px; bottom: -8px; transform: rotate(-90deg); }
+.hero-chart-grid { fill: none; stroke: rgba(93,139,157,.25); stroke-width: 1; stroke-dasharray: 3 5; }
+.hero-chart-line-path { fill: none; stroke: #18a999; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 360; stroke-dashoffset: 0; }
+.hero-chart-area { fill: url(#heroChartFill); opacity: .16; }
+.hero-chart-point { fill: #e5a83b; stroke: #fff; stroke-width: 2; }
+.hero-data-chart-bars rect { fill: #4389e8; opacity: .72; transform-box: fill-box; transform-origin: bottom; }
+.hero-data-chart-bars rect:nth-of-type(2n) { fill: #17a995; }
+.hero-donut-track,.hero-donut-segment { fill: none; stroke-width: 9; }
+.hero-donut-track { stroke: rgba(100,130,150,.16); }
+.hero-donut-segment { stroke-linecap: round; }
+.hero-donut-one { stroke: #4389e8; stroke-dasharray: 76 214; stroke-dashoffset: 0; }
+.hero-donut-two { stroke: #17a995; stroke-dasharray: 62 214; stroke-dashoffset: -82; }
+.hero-donut-three { stroke: #e5a83b; stroke-dasharray: 42 214; stroke-dashoffset: -150; }
+.hero-title .hero-name-letter { transition: filter 380ms ease, text-shadow 380ms ease; }
+.hero-title:hover .hero-data-visuals,
+.hero-title:focus-within .hero-data-visuals {
+  opacity: .9;
+  filter: blur(0);
+}
+.hero-title:hover .hero-data-chart-line,
+.hero-title:focus-within .hero-data-chart-line { animation: hero-chart-drift 1.8s ease-in-out infinite alternate; }
+.hero-title:hover .hero-data-chart-bars rect,
+.hero-title:focus-within .hero-data-chart-bars rect { animation: hero-bars-dance .85s ease-in-out infinite alternate; }
+.hero-title:hover .hero-data-chart-bars rect:nth-child(2n),
+.hero-title:focus-within .hero-data-chart-bars rect:nth-child(2n) { animation-delay: -.35s; }
+.hero-title:hover .hero-data-chart-donut,
+.hero-title:focus-within .hero-data-chart-donut { animation: hero-donut-orbit 4s linear infinite; }
+.hero-title:hover .hero-name-letter,
+.hero-title:focus-within .hero-name-letter {
+  filter: blur(2.5px);
+  text-shadow: 0 0 13px rgba(22,169,153,.42);
+}
+@keyframes hero-chart-drift {
+  from { transform: translate3d(-5px,3px,0); }
+  to { transform: translate3d(8px,-5px,0); }
+}
+@keyframes hero-bars-dance {
+  from { transform: scaleY(.72); opacity: .55; }
+  to { transform: scaleY(1.08); opacity: .95; }
+}
+@keyframes hero-donut-orbit {
+  to { transform: rotate(270deg); }
+}
+@media (max-width: 600px) {
+  .hero-title .hero-data-visuals { inset: -42px -24px -28px -20px; opacity: .34; }
+  .hero-data-chart-line { width: 190px; }
+  .hero-data-chart-bars { width: 100px; }
+  .hero-data-chart-donut { width: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title:hover .hero-data-chart-line,
+  .hero-title:focus-within .hero-data-chart-line,
+  .hero-title:hover .hero-data-chart-bars rect,
+  .hero-title:focus-within .hero-data-chart-bars rect,
+  .hero-title:hover .hero-data-chart-donut,
+  .hero-title:focus-within .hero-data-chart-donut { animation: none !important; }
+  .hero-title .hero-data-visuals,
+  .hero-title .hero-name-letter { transition: none !important; }
 }
