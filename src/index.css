@@ -5124,43 +5124,36 @@ body,
 }
 
 
-/* Refined hover interaction for each letter of the hero name only. */
+/* Stable spacing and hover interaction for each hero-name letter. */
 .hero-title .hero-first-name .hero-name-letter,
 .hero-title .hero-last-name .hero-name-letter {
   position: relative;
   display: inline-block;
-  transform: translate3d(0, 0, 0);
+  letter-spacing: normal;
+  vertical-align: baseline;
+  transform: none;
   transform-origin: 50% 90%;
   transition:
-    transform 260ms cubic-bezier(.2, .85, .25, 1.25),
-    filter 260ms ease;
-  will-change: transform;
-  cursor: pointer;
+    transform 240ms cubic-bezier(.2, .85, .25, 1.2),
+    filter 240ms ease;
+  cursor: default;
 }
 
 .hero-title .hero-first-name .hero-name-letter:hover,
 .hero-title .hero-last-name .hero-name-letter:hover {
-  transform: translate3d(0, -7px, 0) scale(1.13);
-  filter: brightness(1.18) drop-shadow(0 5px 7px rgba(8, 127, 115, .38));
+  transform: translateY(-5px) scale(1.08);
+  filter: brightness(1.12) drop-shadow(0 4px 6px rgba(8, 127, 115, .28));
   z-index: 1;
-}
-
-@media (hover: none) {
-  .hero-title .hero-first-name .hero-name-letter,
-  .hero-title .hero-last-name .hero-name-letter {
-    cursor: default;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title .hero-first-name .hero-name-letter,
   .hero-title .hero-last-name .hero-name-letter {
     transition: none;
-    will-change: auto;
   }
   .hero-title .hero-first-name .hero-name-letter:hover,
   .hero-title .hero-last-name .hero-name-letter:hover {
     transform: none;
-    filter: brightness(1.08);
+    filter: none;
   }
 }
