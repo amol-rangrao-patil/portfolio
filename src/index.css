@@ -5196,3 +5196,64 @@ body,
     animation: none !important;
   }
 }
+
+
+/* Final hero text spacing + per-letter animation correction */
+.hero-title .hero-first-name,
+.hero-title .hero-last-name {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.hero-title .hero-name-letter {
+  padding: 0 !important;
+  margin: 0;
+  line-height: 1.12;
+  opacity: 0;
+  animation: hero-letter-arrive 680ms cubic-bezier(.2, .8, .2, 1) both !important;
+  will-change: transform, opacity;
+}
+
+.hero-title .hero-first-name .hero-name-letter {
+  background-image: linear-gradient(120deg, #087f73 0%, #16a394 52%, #b58a43 100%);
+}
+
+.hero-title .hero-last-name .hero-name-letter {
+  background-image: linear-gradient(120deg, #24364d 0%, #596d86 58%, #c39a55 100%);
+}
+
+.welcome-role {
+  display: inline-flex !important;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+.welcome-role .role-letter {
+  padding: 0 !important;
+  margin: 0;
+  opacity: 0;
+  animation: role-letter-arrive 560ms cubic-bezier(.2, .8, .2, 1) both !important;
+  will-change: transform, opacity;
+}
+
+.welcome-role .role-space {
+  display: inline-block;
+  width: .34em;
+  min-width: .34em;
+  padding: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .hero-name-letter,
+  .welcome-role .role-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+}
