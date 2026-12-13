@@ -5049,44 +5049,58 @@ body,
 
 
 
-/* Cursor-only chart interaction: animate only the item currently under the pointer */
+/* Hover-only chart motion: charts keep their real values when the pointer is away */
 #analytics .skill-distribution-bar,
 #analytics .achievement-distribution-bar,
 #skills .skill-table-bar {
-  transform: scaleX(.08);
+  transform: none;
   transform-origin: left center;
-  transition: transform 700ms cubic-bezier(.16,1,.3,1), filter 450ms ease;
-  filter: brightness(.94);
+  animation: none;
+  transition: filter 350ms ease;
 }
+
 #analytics .skill-distribution-row:hover .skill-distribution-bar,
 #analytics .achievement-distribution-row:hover .achievement-distribution-bar,
 #skills .skill-table tbody tr:hover .skill-table-bar {
-  transform: scaleX(1);
-  filter: brightness(1.1) saturate(1.08);
+  animation: chart-bar-grow 720ms cubic-bezier(.16, 1, .3, 1) both;
+  filter: brightness(1.12) saturate(1.08);
 }
 
-#skills .skill-column-fill {
-  transform: scaleY(.06);
+#skills .skill-column-fill,
+#skills .skills-analytics-grid.is-visible .skill-column-fill {
+  transform: none;
+  animation: none;
   transform-origin: center bottom;
-  transition: transform 760ms cubic-bezier(.16,1,.3,1), filter 450ms ease;
-  filter: brightness(.94);
-}
-#skills .skill-column-item:hover .skill-column-fill {
-  transform: scaleY(1);
-  filter: brightness(1.1) saturate(1.08);
+  transition: filter 350ms ease;
 }
 
-/* Donut slices react individually; the rest of the chart stays still */
+#skills .skill-column-item:hover .skill-column-fill {
+  animation: chart-column-grow 760ms cubic-bezier(.16, 1, .3, 1) both;
+  filter: brightness(1.12) saturate(1.08);
+}
+
+/* Donut segments animate independently; the rest of each chart stays still */
 #analytics .project-donut-segment,
 #skills .skill-donut-segment {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 420ms cubic-bezier(.16,1,.3,1), filter 420ms ease;
+  transition: transform 420ms cubic-bezier(.16, 1, .3, 1), filter 420ms ease;
 }
+
 #analytics .project-donut-segment:hover,
 #skills .skill-donut-segment:hover {
   transform: scale(1.1);
-  filter: brightness(1.14) drop-shadow(0 2px 3px rgba(40,70,120,.22));
+  filter: brightness(1.14) drop-shadow(0 2px 3px rgba(40, 70, 120, .22));
+}
+
+@keyframes chart-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes chart-column-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5096,6 +5110,7 @@ body,
   #skills .skill-column-fill,
   #analytics .project-donut-segment,
   #skills .skill-donut-segment {
+    animation: none !important;
     transition: none !important;
   }
 }
