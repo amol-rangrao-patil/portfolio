@@ -17,7 +17,7 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollYProgress } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -78,7 +78,7 @@ export function Navbar() {
       <motion.div
         layout
         className={cn(
-          "max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-3 sm:py-4 rounded-2xl sm:rounded-[2rem] transition-all duration-700",
+          "max-w-7xl mx-auto flex items-center justify-between gap-3 px-3 sm:px-6 lg:px-7 py-2.5 sm:py-3 rounded-2xl sm:rounded-[1.75rem] transition-all duration-500",
           isScrolled 
             ? "glass-morphism border border-white/20 shadow-2xl shadow-black/30 backdrop-blur-xl" 
             : "bg-transparent border border-transparent hover:border-white/10 hover:glass-morphism hover:shadow-xl transition-all duration-300"
@@ -138,7 +138,7 @@ export function Navbar() {
         </motion.button>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1 lg:gap-2">
+        <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {NAV_ITEMS.map((item, idx) => {
             const isActive = activeSection === item.href.replace("#", "");
             return (
@@ -156,7 +156,7 @@ export function Navbar() {
                   }
                 }}
                 className={cn(
-                  "px-3 lg:px-4 py-2 text-sm lg:text-base font-bold transition-all relative group rounded-lg",
+                  "px-2 xl:px-2.5 py-2 text-xs xl:text-sm font-semibold tracking-wide transition-all relative group rounded-xl whitespace-nowrap",
                   isActive 
                     ? "text-primary" 
                     : "text-muted-foreground hover:text-primary"
@@ -214,7 +214,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[55] md:hidden"
+              className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[55] lg:hidden"
               onClick={() => setIsOpen(false)}
             />
             <motion.div
@@ -222,10 +222,10 @@ export function Navbar() {
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: "100%", opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200, duration: 0.4 }}
-              className="absolute right-0 top-24 bottom-0 w-[85%] max-w-sm bg-background/95 border-l border-white/20 flex flex-col shadow-2xl backdrop-blur-2xl rounded-l-3xl z-[56] md:hidden"
+              className="fixed right-3 top-24 bottom-3 w-[min(88vw,22rem)] max-h-[calc(100dvh-7rem)] bg-background/95 border border-white/15 flex flex-col shadow-2xl backdrop-blur-2xl rounded-3xl z-[56] overflow-hidden lg:hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex-1 overflow-y-auto p-6 pb-32 custom-scrollbar scroll-smooth">
+              <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 custom-scrollbar scroll-smooth">
                 <div className="flex flex-col gap-3">
                   {NAV_ITEMS.map((item, i) => {
                     const isActive = activeSection === item.href.replace("#", "");
