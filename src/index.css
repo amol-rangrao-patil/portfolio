@@ -5124,7 +5124,7 @@ body,
 }
 
 
-//* Layout-safe hover accent for the existing hero-name letters. */
+/* Layout-safe hover accent for the existing hero-name letters. */
 .hero-title .hero-first-name .hero-name-letter,
 .hero-title .hero-last-name .hero-name-letter {
   display: inline;
