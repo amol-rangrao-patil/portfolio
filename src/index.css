@@ -5526,3 +5526,6 @@ body,
   .skills-section-heading { flex-direction: column; }
   .skills-total { align-self: flex-start; }
 }
+
+/* Keep every skill chart available at tablet widths as well. */
+.skill-count-card { display: block; }
