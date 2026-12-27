@@ -45,3 +45,5 @@
 .admin-workspace-footer{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(18px,4vw,56px);background:#fff;border-top:1px solid #e8e8ef;color:#858796;font-size:11px}
 .admin-logout{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:9px;background:#202438;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:760px){.admin-workspace-header{align-items:flex-start}.admin-section-grid{grid-template-columns:1fr}.admin-editor-grid{grid-template-columns:1fr}.admin-editor-full{grid-column:auto}.admin-workspace-main{padding:16px}.admin-editor-section,.admin-all-content,.admin-settings{padding:16px}}
+
+.managed-section-groups{display:grid;gap:20px}.managed-section-group>h3{font-size:14px;margin:0 0 10px;color:#4f476d}.managed-section-group .managed-content-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.managed-content-card h4{font-size:14px;margin:0 0 8px;color:#28263a}
