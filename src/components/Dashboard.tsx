@@ -41,14 +41,8 @@ import {
   Cloud,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { getApps, initializeApp } from "firebase/app";
-import { doc, getFirestore, onSnapshot } from "firebase/firestore";
 import { ACHIEVEMENTS, EXPERIENCES, PROJECTS, SKILLS, SOFT_SKILLS } from "../constants";
 import type { Project, Skill, SoftSkill } from "../types";
-import { AdminPortal } from "./AdminPortal";
-import { PortfolioVisualizations } from "./PortfolioVisualizations";
-import { ManagedContent } from "./ManagedContent";
-import "../admin.css";
 
 type SectionId =
   | "overview"
@@ -258,19 +252,7 @@ const EDUCATION = [
   },
 ];
 
-const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyChpW1VIvp1_UrIu7qlcRLB8knw0fubfkU",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "gen-lang-client-0733340574.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "gen-lang-client-0733340574",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "gen-lang-client-0733340574.firebasestorage.app",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "213795814227",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:213795814227:web:dfb40389f888e8c833bfa6",
-};
-
 export function Dashboard() {
-  const [adminPortalOpen, setAdminPortalOpen] = useState(false);
-  const [visualizationEnabled, setVisualizationEnabled] = useState(false);
-  const [selectedDashboardView, setSelectedDashboardView] = useState("Default UI");
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All projects");
@@ -278,18 +260,6 @@ export function Dashboard() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
-  useEffect(() => {
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const stop = onSnapshot(doc(getFirestore(app), "siteSettings", "dashboard"), (snapshot) => {
-      const settings = snapshot.exists() ? snapshot.data() : {};
-      setVisualizationEnabled(Boolean(settings.visualizationPickerEnabled));
-      setSelectedDashboardView(
-        typeof settings.defaultVisualization === "string" ? settings.defaultVisualization : "Default UI",
-      );
-    }, () => setVisualizationEnabled(false));
-    return stop;
-  }, []);
-
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
   const resumeNoticeCloseRef = useRef<HTMLButtonElement>(null);
@@ -644,20 +614,6 @@ export function Dashboard() {
         </nav>
 
         <div className="topbar-actions">
-          {visualizationEnabled && (
-            <label className="topbar-view-switch">
-              <span>Dashboard view</span>
-              <select
-                aria-label="Choose dashboard format"
-                value={selectedDashboardView}
-                onChange={(event) => setSelectedDashboardView(event.target.value)}
-              >
-                {["Default UI","Table","Bar","Horizontal Bar","Stacked Bar","Grouped Bar","Line","Multi-Line","Area","Stacked Area","Pie","Donut","Radar","Scatter","Bubble","Treemap","Funnel","Heatmap","Waterfall","Pareto","KPI Cards","Pivot Table","Mixed Dashboard"].map((view) => (
-                  <option key={view} value={view}>{view}</option>
-                ))}
-              </select>
-            </label>
-          )}
           <a className="topbar-contact" href="mailto:amolemail10@gmail.com"><Mail size={16} /> Get in touch</a>
           <button
             className="mobile-menu-button"
@@ -901,14 +857,6 @@ export function Dashboard() {
             </article>
           </section>
 
-          <PortfolioVisualizations
-            projects={projectBreakdown.map(({ category, count }) => ({ label: category, count }))}
-            skills={skillDistribution.map(({ category, count }) => ({ label: category, count }))}
-            achievements={achievementBreakdown.map(({ category, count }) => ({ label: category, count }))}
-            selected={selectedDashboardView}
-            onSelectedChange={setSelectedDashboardView}
-          />
-
           <section id="about" className="panel about-panel dashboard-section reveal-on-scroll">
             <div className="section-heading">
               <div><div className="section-kicker">A LITTLE ABOUT ME</div><h2>Curious about the <span>why behind the data.</span></h2></div>
@@ -929,8 +877,6 @@ export function Dashboard() {
               </div>
             </div>
           </section>
-
-          <ManagedContent />
 
           <section id="skills" className="skills-dashboard dashboard-section reveal-on-scroll">
             <div className="skills-section-heading">
@@ -1304,7 +1250,7 @@ export function Dashboard() {
           </section>
 
           <footer className="dashboard-footer">
-            <button type="button" className="copyright-admin-trigger" onClick={() => setAdminPortalOpen(true)} aria-label="Open site owner sign-in">© {new Date().getFullYear()} Amol Patil</button>
+            <span>© {new Date().getFullYear()} Amol Patil</span>
             <div className="footer-links">
               <a href="https://github.com/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a>
               <a href="https://linkedin.com/in/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
@@ -1424,7 +1370,6 @@ export function Dashboard() {
           </section>
         </div>
       )}
-      {adminPortalOpen && <AdminPortal onClose={() => setAdminPortalOpen(false)} />}
     </div>
   );
 }
