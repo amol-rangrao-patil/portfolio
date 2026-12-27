@@ -395,6 +395,7 @@ export function Dashboard() {
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
   const [projectChartFormat, setProjectChartFormat] = useState<ChartFormat>("donut");
   const [achievementChartFormat, setAchievementChartFormat] = useState<ChartFormat>("bar");
+  const [skillChartFormat, setSkillChartFormat] = useState<ChartFormat>("bar");
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -968,26 +969,23 @@ export function Dashboard() {
                   <div><span>Total skills</span><strong>{SKILLS.length}</strong></div>
                   <div><span>Skill areas</span><strong>{activeSkillAreas}</strong></div>
                 </div>
-                <div className="skill-analysis-chart" aria-label="Bar graph comparing listed skills in each skill area">
+                <div className="skill-analysis-chart" aria-label="Chart comparing listed skills in each skill area">
                   <div className="skill-analysis-chart-heading">
-                    <strong>Skills by category</strong>
-                    <span>Category comparison</span>
+                    <div>
+                      <strong>Skills by category</strong>
+                      <span>Category comparison</span>
+                    </div>
+                    <ChartFormatSwitcher value={skillChartFormat} onChange={setSkillChartFormat} />
                   </div>
-                  <div className="skill-analysis-bars">
-                    {skillDistribution.map((item) => {
-                      const categoryIndex = SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category);
-                      const color = SKILL_CHART_COLORS[categoryIndex];
-                      return (
-                        <div className="skill-analysis-bar-row" key={item.category} title={`${item.category}: ${item.count} skills`}>
-                          <span className="skill-analysis-bar-label">{item.category}</span>
-                          <span className="skill-analysis-bar-track">
-                            <span className="skill-analysis-bar-fill" style={{ width: `${(item.count / maxSkillCount) * 100}%`, backgroundColor: color }} />
-                          </span>
-                          <strong className="skill-analysis-bar-value">{item.count}</strong>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  <DistributionView
+                    items={skillDistribution.map((item) => ({
+                      label: item.category,
+                      value: item.count,
+                      color: SKILL_CHART_COLORS[SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category)],
+                    }))}
+                    format={skillChartFormat}
+                    totalLabel="skills"
+                  />
                 </div>
                 <div className="skill-analysis-insights">
                   <div className="skill-analysis-insight">

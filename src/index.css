@@ -6062,3 +6062,22 @@ body,
   .skill-analysis-bar-label { font-size: 9px; }
   .skill-analysis-chart { padding: 13px; }
 }
+
+
+/* Keep the Skills Analysis chart switcher aligned and usable */
+.skill-analysis-chart-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.skill-analysis-chart-heading > div:first-child { display: grid; gap: 4px; min-width: 0; }
+.skill-analysis-chart-heading .chart-format-switcher { flex: 0 0 auto; margin-left: auto; }
+.skill-analysis-chart-heading .chart-format-button { width: 34px; min-height: 34px; flex-basis: 34px; margin: 0; }
+.skill-analysis-chart .format-donut-layout { grid-template-columns: minmax(110px,.8fr) minmax(0,1.2fr); align-items: center; }
+.skill-analysis-chart .format-legend { grid-template-columns: minmax(0,1fr); }
+.skill-analysis-chart .format-bar-row { grid-template-columns: minmax(110px,1fr) minmax(70px,1.7fr) 24px; }
+.skill-analysis-chart .format-line-wrap { min-width: 0; }
+.skill-analysis-chart .format-table-wrap { max-width: 100%; overflow-x: auto; }
+@media (max-width: 520px) {
+  .skill-analysis-chart-heading { align-items: flex-start; }
+  .skill-analysis-chart-heading .chart-format-button { width: 32px; min-height: 32px; flex-basis: 32px; }
+  .skill-analysis-chart .format-donut-layout { grid-template-columns: minmax(0,1fr); }
+  .skill-analysis-chart .format-legend { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .skill-analysis-chart .format-bar-row { grid-template-columns: minmax(90px,1fr) minmax(55px,1.2fr) 20px; gap: 7px; }
+}
