@@ -446,7 +446,7 @@ export function Dashboard() {
       SKILL_CATEGORY_DETAILS.map(({ category }) => ({
         category,
         count: SKILLS.filter((skill) => skill.category === category).length,
-      })),
+      })).sort((a, b) => b.count - a.count || a.category.localeCompare(b.category)),
     [],
   );
   const skillSegments = useMemo(() => {
@@ -904,26 +904,6 @@ export function Dashboard() {
               />
             </article>
 
-            <article className="panel analytics-panel skill-distribution-panel">
-              <div className="analytics-heading">
-                <div>
-                  <div className="section-kicker">SKILLS SNAPSHOT</div>
-                  <h2>Tools across <span>{SKILL_CATEGORY_DETAILS.length} areas.</span></h2>
-                  <p>Bar length shows the number of listed skills, not proficiency.</p>
-                </div>
-                <ChartFormatSwitcher value={snapshotChartFormat} onChange={setSnapshotChartFormat} />
-              </div>
-              <DistributionView
-                items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
-                format={snapshotChartFormat}
-                totalLabel="skills"
-                onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
-              />
-              <button className="analytics-link" onClick={() => scrollTo("skills")}>
-                Explore all {SKILLS.length} skills <ArrowRight size={15} />
-              </button>
-            </article>
-
             <article className="panel analytics-panel achievement-distribution-panel">
               <div className="analytics-heading">
                 <div>
@@ -980,7 +960,23 @@ export function Dashboard() {
             </div>
 
             <div className="skills-analytics-grid reveal-on-scroll">
-              <article className="skill-table-card" style={{ gridColumn: "1 / -1" }} aria-labelledby="skill-inventory-title">
+              <article className="panel analytics-panel skill-visual-card" aria-labelledby="skill-distribution-title">
+                <div className="analytics-heading">
+                  <div>
+                    <span className="section-kicker">SKILLS DISTRIBUTION</span>
+                    <h3 id="skill-distribution-title">Skills by area</h3>
+                    <p>Sorted from the most listed skills to the fewest. Counts show inventory, not proficiency.</p>
+                  </div>
+                  <ChartFormatSwitcher value={snapshotChartFormat} onChange={setSnapshotChartFormat} />
+                </div>
+                <DistributionView
+                  items={skillDistribution.map((item) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category)] }))}
+                  format={snapshotChartFormat}
+                  totalLabel="skills"
+                  onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
+                />
+              </article>
+              <article className="skill-table-card" aria-labelledby="skill-inventory-title">
                 <div className="skill-visual-card-heading">
                   <div>
                     <span className="section-kicker">SKILL INVENTORY</span>
@@ -994,7 +990,12 @@ export function Dashboard() {
                       <tr><th scope="col">Skill area</th><th scope="col">Listed skills</th><th scope="col">Count</th></tr>
                     </thead>
                     <tbody>
-                      {SKILL_CATEGORY_DETAILS.map(({ category, icon: CategoryIcon }, index) => {
+                      {[...SKILL_CATEGORY_DETAILS].sort((a, b) => {
+                        const countA = SKILLS.filter((skill) => skill.category === a.category).length;
+                        const countB = SKILLS.filter((skill) => skill.category === b.category).length;
+                        return countB - countA || a.category.localeCompare(b.category);
+                      }).map(({ category, icon: CategoryIcon }) => {
+                        const categoryIndex = SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === category);
                         const categorySkills = SKILLS.filter((skill) => skill.category === category);
                         return (
                           <tr id={`skill-area-${index}`} key={category}>
@@ -1021,7 +1022,7 @@ export function Dashboard() {
                               <button
                                 type="button"
                                 className="skill-count-cell"
-                                onClick={() => focusSkillCategory(category, categorySkills.length, SKILL_CHART_COLORS[index])}
+                                onClick={() => focusSkillCategory(category, categorySkills.length, SKILL_CHART_COLORS[categoryIndex])}
                                 aria-label={`Focus on ${category}: ${categorySkills.length} listed skills`}
                               >
                                 <strong>{categorySkills.length}</strong>
@@ -1030,7 +1031,7 @@ export function Dashboard() {
                                     className="skill-table-bar"
                                     style={{
                                       width: `${(categorySkills.length / maxSkillCount) * 100}%`,
-                                      backgroundColor: SKILL_CHART_COLORS[index],
+                                      backgroundColor: SKILL_CHART_COLORS[categoryIndex],
                                     }}
                                   />
                                 </span>
