@@ -1,32 +1,23 @@
-# Firebase admin foundation
+# Firebase admin setup
 
-This repository change adds Firestore security rules for the portfolio admin feature.
+The admin panel is opened only by clicking the existing copyright text in the site footer. It uses Google sign-in and accepts only the verified account `amolemail10@gmail.com`.
 
-## Admin identity
+## Required deployment configuration
 
-The only permitted writer is the verified Google account:
+In Vercel → Project Settings → Environment Variables, add the six `VITE_FIREBASE_*` values shown in `.env.example`. Get the exact values from Firebase Console → Project settings → Your apps. Redeploy after adding them.
 
-- amolemail10@gmail.com
+In Firebase Authentication, enable the Google provider and confirm `amolrangraopatil.vercel.app` is an authorised domain.
 
-The rules intentionally do not grant write access based only on a client-side UI check. Firestore evaluates the authenticated, verified email claim.
+## Firestore security
 
-## Collections
+Publish the rules in `firestore.rules`. They allow public reads of the portfolio content/settings collections and restrict writes to the verified owner email. All other collections are denied.
 
-- `portfolioContent/**`: public read; admin-only writes.
-- `siteSettings/**`: public read; admin-only writes.
-- All other documents: denied by default.
+## Admin content records
 
-## Firebase Console setup
+The new owner panel can create, edit, and delete documents in `portfolioContent`. These are securely stored in Firestore. The current portfolio sections still use the existing source constants, so these records are not yet automatically rendered into the public sections.
 
-1. Open Firebase Console and select project `gen-lang-client-0733340574`.
-2. Open Firestore Database → Rules.
-3. Review and publish the rules in `firestore.rules`.
-4. Confirm Google sign-in is enabled in Authentication.
-5. Keep the authorised domain `amolrangraopatil.vercel.app`.
+## Dashboard visualizations
 
-## Important implementation notes
+The requested 23 visualization formats still need to be wired to the existing chart data and visitor-facing selector. No chart type, metric, or existing dashboard content has been changed by this commit.
 
-- Firebase Web API configuration belongs in Vite environment variables (for example `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, and `VITE_FIREBASE_APP_ID`).
-- Never commit service-account JSON, private keys, passwords, or OAuth client secrets.
-- The copyright-only login trigger, OAuth flow, admin content editor, and visitor dashboard selector are not implemented by this foundation commit.
-- Validate the build and exercise Firestore rules in the Firebase Emulator before enabling admin editing in production.
+Never commit service-account JSON, private keys, passwords, or OAuth client secrets. The Firebase web config is intended for client apps; Firestore rules provide the access boundary.
