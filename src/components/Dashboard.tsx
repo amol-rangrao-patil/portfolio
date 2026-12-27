@@ -1013,15 +1013,6 @@ export function Dashboard() {
                                 aria-label={`Focus on ${category}: ${categorySkills.length} listed skills`}
                               >
                                 <strong>{categorySkills.length}</strong>
-                                <span className="skill-table-track" aria-hidden="true">
-                                  <span
-                                    className="skill-table-bar"
-                                    style={{
-                                      width: `${(categorySkills.length / maxSkillCount) * 100}%`,
-                                      backgroundColor: SKILL_CHART_COLORS[categoryIndex],
-                                    }}
-                                  />
-                                </span>
                               </button>
                             </td>
                           </tr>
