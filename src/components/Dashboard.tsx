@@ -108,10 +108,12 @@ function DistributionView({
   items,
   format,
   totalLabel,
+  onSelect,
 }: {
   items: DistributionItem[];
   format: ChartFormat;
   totalLabel: string;
+  onSelect?: (item: DistributionItem) => void;
 }) {
   const total = items.reduce((sum, item) => sum + item.value, 0);
   const max = Math.max(...items.map((item) => item.value), 1);
@@ -127,7 +129,7 @@ function DistributionView({
           <tbody>
             {items.map((item) => (
               <tr key={item.label}>
-                <th scope="row"><span className="format-table-label"><i style={{ backgroundColor: item.color }} />{item.label}</span></th>
+                <th scope="row"><button type="button" className="format-table-label format-select-button" onClick={() => onSelect?.(item)}><i style={{ backgroundColor: item.color }} />{item.label}</button></th>
                 <td>{item.value}</td>
                 <td>{total ? Math.round((item.value / total) * 100) : 0}%</td>
               </tr>
@@ -157,7 +159,7 @@ function DistributionView({
           <div className="format-donut-center"><strong>{total}</strong><span>{totalLabel}</span></div>
         </div>
         <ul className="format-legend">
-          {items.map((item) => <li key={item.label}><i style={{ backgroundColor: item.color }} /><span>{item.label}</span><strong>{item.value}</strong></li>)}
+          {items.map((item) => <li key={item.label}><button type="button" className="format-legend-button" onClick={() => onSelect?.(item)}><i style={{ backgroundColor: item.color }} /><span>{item.label}</span><strong>{item.value}</strong></button></li>)}
         </ul>
       </div>
     );
@@ -177,7 +179,7 @@ function DistributionView({
           {items.map((item, index) => {
             const x = items.length === 1 ? 300 : 24 + (index * 552) / (items.length - 1);
             const y = 176 - (item.value / max) * 138;
-            return <circle key={item.label} cx={x} cy={y} r="5" fill={item.color}><title>{item.label}: {item.value}</title></circle>;
+            return <circle key={item.label} cx={x} cy={y} r="5" fill={item.color} role={onSelect ? "button" : undefined} tabIndex={onSelect ? 0 : undefined} onClick={() => onSelect?.(item)} onKeyDown={(event) => { if (onSelect && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(item); } }}><title>{item.label}: {item.value}</title></circle>;
           })}
         </svg>
         <div className="format-line-labels" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>{items.map((item) => <span key={item.label} title={item.label}>{item.label}</span>)}</div>
@@ -189,11 +191,11 @@ function DistributionView({
   return (
     <div className="format-bars">
       {items.map((item) => (
-        <div className="format-bar-row" key={item.label}>
+        <button type="button" className="format-bar-row format-select-button" key={item.label} onClick={() => onSelect?.(item)}>
           <span className="format-bar-label">{item.label}</span>
           <span className="format-bar-track"><span style={{ width: `${(item.value / max) * 100}%`, backgroundColor: item.color }} /></span>
           <strong>{item.value}</strong>
-        </div>
+        </button>
       ))}
     </div>
   );
@@ -872,6 +874,7 @@ export function Dashboard() {
                 items={projectBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: PROJECT_CHART_COLORS[index] }))}
                 format={projectChartFormat}
                 totalLabel="projects"
+                onSelect={(item) => focusProjectCategory(item.label, item.value, item.color)}
               />
             </article>
 
@@ -888,6 +891,7 @@ export function Dashboard() {
                 items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
                 format={snapshotChartFormat}
                 totalLabel="skills"
+                onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
               />
               <button className="analytics-link" onClick={() => scrollTo("skills")}>
                 Explore all {SKILLS.length} skills <ArrowRight size={15} />
@@ -907,6 +911,7 @@ export function Dashboard() {
                 items={achievementBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: ACHIEVEMENT_CHART_COLORS[index] }))}
                 format={achievementChartFormat}
                 totalLabel="milestones"
+                onSelect={(item) => focusAchievementCategory(item.label, item.value, item.color)}
               />
               <button className="analytics-link" onClick={() => scrollTo("achievements")}>
                 Explore all {ACHIEVEMENTS.length} achievements <ArrowRight size={15} />
@@ -962,6 +967,7 @@ export function Dashboard() {
                     items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
                     format={skillMixFormat}
                     totalLabel="skills"
+                    onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
                   />
                   <p className="skill-chart-note" id="skills-data-note">Chart shows listed skill counts, not proficiency ratings.</p>
                 </article>
