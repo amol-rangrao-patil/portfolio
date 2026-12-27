@@ -85,22 +85,22 @@ function ChartFormatSwitcher({
   value: ChartFormat;
   onChange: (format: ChartFormat) => void;
 }) {
+  const currentIndex = CHART_FORMAT_OPTIONS.findIndex((option) => option.value === value);
+  const currentOption = CHART_FORMAT_OPTIONS[currentIndex] ?? CHART_FORMAT_OPTIONS[0];
+  const NextIcon = currentOption.icon;
+  const nextOption = CHART_FORMAT_OPTIONS[(currentIndex + 1) % CHART_FORMAT_OPTIONS.length];
+
   return (
-    <div className="chart-format-switcher" role="group" aria-label="Choose chart format">
-      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }, index) => (
-        <button
-          key={option}
-          type="button"
-          className={`chart-format-button ${value === option ? "is-active" : ""}`}
-          style={{ zIndex: value === option ? CHART_FORMAT_OPTIONS.length + 1 : index + 1 }}
-          onClick={() => onChange(option)}
-          aria-pressed={value === option}
-          aria-label={`Show as ${label.toLowerCase()}`}
-          title={`Show as ${label.toLowerCase()}`}
-        >
-          <Icon size={14} aria-hidden="true" />
-        </button>
-      ))}
+    <div className="chart-format-switcher" role="group" aria-label="Change chart format">
+      <button
+        type="button"
+        className="chart-format-button is-active"
+        onClick={() => onChange(nextOption.value)}
+        aria-label={`Change chart format from ${currentOption.label} to ${nextOption.label}`}
+        title={`Current: ${currentOption.label} · Click to change to ${nextOption.label}`}
+      >
+        <NextIcon size={14} aria-hidden="true" />
+      </button>
     </div>
   );
 }
