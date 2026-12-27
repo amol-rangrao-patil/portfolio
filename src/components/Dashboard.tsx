@@ -1126,7 +1126,9 @@ export function Dashboard() {
                 <div className="soft-skill-grid">
                   {SOFT_SKILLS.map(({ name, icon }) => {
                     const Icon = SOFT_SKILL_ICONS[icon];
-                    return (
+                    if (adminPortalOpen) return <AdminPortal onClose={() => setAdminPortalOpen(false)} />;
+
+  return (
                       <div className="soft-skill-item" key={name}>
                         <span className="soft-skill-icon"><Icon size={18} aria-hidden="true" /></span>
                         <strong>{name}</strong>
@@ -1424,7 +1426,6 @@ export function Dashboard() {
           </section>
         </div>
       )}
-      {adminPortalOpen && <AdminPortal onClose={() => setAdminPortalOpen(false)} />}
     </div>
   );
 }
