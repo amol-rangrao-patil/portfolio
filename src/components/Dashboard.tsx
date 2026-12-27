@@ -180,8 +180,8 @@ function DistributionView({
             return <circle key={item.label} cx={x} cy={y} r="5" fill={item.color}><title>{item.label}: {item.value}</title></circle>;
           })}
         </svg>
-        <div className="format-line-labels">{items.map((item) => <span key={item.label} title={item.label}>{item.label}</span>)}</div>
-        <div className="format-line-values">{items.map((item) => <strong key={item.label}>{item.value}</strong>)}</div>
+        <div className="format-line-labels" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>{items.map((item) => <span key={item.label} title={item.label}>{item.label}</span>)}</div>
+        <div className="format-line-values" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>{items.map((item) => <strong key={item.label}>{item.value}</strong>)}</div>
       </div>
     );
   }
