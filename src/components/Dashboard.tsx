@@ -448,20 +448,6 @@ export function Dashboard() {
       })).sort((a, b) => b.count - a.count || a.category.localeCompare(b.category)),
     [],
   );
-  const skillSegments = useMemo(() => {
-    let offset = 0;
-    return skillDistribution.map((item, index) => {
-      const length = (item.count / SKILLS.length) * SKILL_DONUT_CIRCUMFERENCE;
-      const segment = {
-        ...item,
-        color: SKILL_CHART_COLORS[SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category)],
-        dashOffset: -offset,
-        dashLength: length,
-      };
-      offset += length;
-      return segment;
-    });
-  }, [skillDistribution]);
   const achievementBreakdown = useMemo(() => {
     const groupCategory = (category: string) => {
       if (["Completion", "Certification", "Onboarding"].includes(category)) return "Certificates";
@@ -676,17 +662,6 @@ export function Dashboard() {
       unit: "projects",
       color,
       relatedItems: PROJECTS.filter((project) => project.category === category).map((project) => project.title),
-    });
-  };
-  const focusSkillCategory = (category: string, count: number, color: string) => {
-    setChartFocus({
-      chartTitle: "Skills by area",
-      label: category,
-      value: count,
-      total: SKILLS.length,
-      unit: "listed skills",
-      color,
-      relatedItems: SKILLS.filter((skill) => skill.category === category).map((skill) => skill.name),
     });
   };
   const focusAchievementCategory = (category: string, count: number, color: string) => {
@@ -1076,7 +1051,8 @@ export function Dashboard() {
               <span className="section-count">{visibleProjects.length} projects <ArrowDownRight size={15} /></span>
             </div>
             <p className="projects-intro">Internship work, a real-world job simulation, dashboards and a few personal builds. Open a case study to see the brief, approach and deliverable.</p>
-            <div className="section-analytics-card project-section-analytics">            <article className="panel analytics-panel project-mix-panel">
+            <div className="section-analytics-card project-section-analytics">
+              <article className="panel analytics-panel project-mix-panel">
               <div className="analytics-heading">
                 <div>
                   <div className="section-kicker">PORTFOLIO ANALYTICS</div>
@@ -1190,7 +1166,8 @@ export function Dashboard() {
               <div><div className="section-kicker">CERTIFICATES &amp; MILESTONES</div><h2>Credentials and moments <span>that matter.</span></h2></div>
               <Award className="highlights-award" size={24} />
             </div>
-            <div className="section-analytics-card achievement-section-analytics">            <article className="panel analytics-panel achievement-distribution-panel">
+            <div className="section-analytics-card achievement-section-analytics">
+              <article className="panel analytics-panel achievement-distribution-panel">
               <div className="analytics-heading">
                 <div>
                   <div className="section-kicker">ACHIEVEMENT MIX</div>
@@ -1208,8 +1185,8 @@ export function Dashboard() {
               <button className="analytics-link" onClick={() => scrollTo("achievements")}>
                 Explore all {ACHIEVEMENTS.length} achievements <ArrowRight size={15} />
               </button>
-            </article>
-</div>
+              </article>
+            </div>
             <div className="filter-row milestone-filter-row" aria-label="Filter milestones">
               {MILESTONE_FILTERS.map((filter) => (
                 <button
