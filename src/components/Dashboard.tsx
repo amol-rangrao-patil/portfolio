@@ -455,7 +455,7 @@ export function Dashboard() {
       const length = (item.count / SKILLS.length) * SKILL_DONUT_CIRCUMFERENCE;
       const segment = {
         ...item,
-        color: SKILL_CHART_COLORS[index],
+        color: SKILL_CHART_COLORS[SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category)],
         dashOffset: -offset,
         dashLength: length,
       };
@@ -998,7 +998,7 @@ export function Dashboard() {
                         const categoryIndex = SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === category);
                         const categorySkills = SKILLS.filter((skill) => skill.category === category);
                         return (
-                          <tr id={`skill-area-${index}`} key={category}>
+                          <tr id={`skill-area-${categoryIndex}`} key={category}>
                             <th scope="row">
                               <span className="skill-table-category">
                                 <CategoryIcon size={17} aria-hidden="true" />
