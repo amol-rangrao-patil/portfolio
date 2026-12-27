@@ -395,7 +395,6 @@ export function Dashboard() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
   const [projectChartFormat, setProjectChartFormat] = useState<ChartFormat>("donut");
-  const [snapshotChartFormat, setSnapshotChartFormat] = useState<ChartFormat>("bar");
   const [achievementChartFormat, setAchievementChartFormat] = useState<ChartFormat>("bar");
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
@@ -482,6 +481,10 @@ export function Dashboard() {
       .map(([category, count]) => ({ category, count }))
       .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
   }, []);
+  const topSkillCategory = skillDistribution[0];
+  const smallestSkillCategory = skillDistribution[skillDistribution.length - 1];
+  const activeSkillAreas = skillDistribution.filter(({ count }) => count > 0).length;
+  const topSkillShare = SKILLS.length ? Math.round((topSkillCategory.count / SKILLS.length) * 100) : 0;
   const maxSkillCount = Math.max(...skillDistribution.map(({ count }) => count));
   const maxAchievementCount = Math.max(
     ...achievementBreakdown.map(({ count }) => count),
@@ -960,22 +963,6 @@ export function Dashboard() {
             </div>
 
             <div className="skills-analytics-grid reveal-on-scroll">
-              <article className="panel analytics-panel skill-visual-card" aria-labelledby="skill-distribution-title">
-                <div className="analytics-heading">
-                  <div>
-                    <span className="section-kicker">SKILLS DISTRIBUTION</span>
-                    <h3 id="skill-distribution-title">Skills by area</h3>
-                    <p>Sorted from the most listed skills to the fewest. Counts show inventory, not proficiency.</p>
-                  </div>
-                  <ChartFormatSwitcher value={snapshotChartFormat} onChange={setSnapshotChartFormat} />
-                </div>
-                <DistributionView
-                  items={skillDistribution.map((item) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[SKILL_CATEGORY_DETAILS.findIndex((detail) => detail.category === item.category)] }))}
-                  format={snapshotChartFormat}
-                  totalLabel="skills"
-                  onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
-                />
-              </article>
               <article className="skill-table-card" aria-labelledby="skill-inventory-title">
                 <div className="skill-visual-card-heading">
                   <div>
@@ -1046,6 +1033,31 @@ export function Dashboard() {
                     </tfoot>
                   </table>
                 </div>
+              </article>
+              <article className="skill-table-card skill-analysis-card" aria-labelledby="skills-analysis-title">
+                <div className="skill-visual-card-heading">
+                  <div>
+                    <span className="section-kicker">SKILLS ANALYSIS</span>
+                    <h3 id="skills-analysis-title">Toolkit insights</h3>
+                    <p>Quick insights calculated from the skills listed above.</p>
+                  </div>
+                  <span className="skill-analysis-icon"><BarChart3 size={19} aria-hidden="true" /></span>
+                </div>
+                <div className="skill-analysis-metrics">
+                  <div><span>Total skills</span><strong>{SKILLS.length}</strong></div>
+                  <div><span>Skill areas</span><strong>{activeSkillAreas}</strong></div>
+                </div>
+                <div className="skill-analysis-insights">
+                  <div className="skill-analysis-insight">
+                    <span className="skill-analysis-dot" />
+                    <div><small>Largest skill cluster</small><strong>{topSkillCategory.category}</strong><p>{topSkillCategory.count} listed skills · {topSkillShare}% of the toolkit</p></div>
+                  </div>
+                  <div className="skill-analysis-insight">
+                    <span className="skill-analysis-dot skill-analysis-dot-muted" />
+                    <div><small>Smallest skill cluster</small><strong>{smallestSkillCategory.category}</strong><p>{smallestSkillCategory.count} listed {smallestSkillCategory.count === 1 ? "skill" : "skills"}</p></div>
+                  </div>
+                </div>
+                <p className="skill-analysis-note">These figures describe the number of listed skills in each area; they are not proficiency ratings.</p>
               </article>
             </div>
 
