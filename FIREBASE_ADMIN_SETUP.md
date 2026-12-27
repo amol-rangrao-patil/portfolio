@@ -21,3 +21,14 @@ The new owner panel can create, edit, and delete documents in `portfolioContent`
 The requested 23 visualization formats still need to be wired to the existing chart data and visitor-facing selector. No chart type, metric, or existing dashboard content has been changed by this commit.
 
 Never commit service-account JSON, private keys, passwords, or OAuth client secrets. The Firebase web config is intended for client apps; Firestore rules provide the access boundary.
+
+## Deploy Firestore rules with the Firebase CLI
+
+The rules file is versioned in this repository and referenced by `firebase.json`. After authenticating the Firebase CLI with the project owner account, run:
+
+```bash
+npx firebase-tools login
+npx firebase-tools deploy --only firestore:rules --project gen-lang-client-0733340574
+```
+
+Alternatively, copy `firestore.rules` into Firebase Console → Firestore Database → Rules and publish it there.
