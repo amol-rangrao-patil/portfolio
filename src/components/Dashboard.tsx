@@ -87,13 +87,15 @@ function ChartFormatSwitcher({
 }) {
   return (
     <div className="chart-format-switcher" role="group" aria-label="Choose chart format">
-      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }) => (
+      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }, index) => (
         <button
           key={option}
           type="button"
           className={`chart-format-button ${value === option ? "is-active" : ""}`}
+          style={{ zIndex: value === option ? CHART_FORMAT_OPTIONS.length + 1 : index + 1 }}
           onClick={() => onChange(option)}
           aria-pressed={value === option}
+          aria-label={`Show as ${label.toLowerCase()}`}
           title={`Show as ${label.toLowerCase()}`}
         >
           <Icon size={14} aria-hidden="true" />
