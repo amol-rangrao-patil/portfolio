@@ -270,7 +270,6 @@ const ACHIEVEMENT_CHART_COLORS = ["#7159df", "#3978e8", "#159c9a", "#f29b38", "#
 const PROJECT_DONUT_RADIUS = 51;
 const PROJECT_DONUT_CIRCUMFERENCE = 2 * Math.PI * PROJECT_DONUT_RADIUS;
 const SKILL_DONUT_RADIUS = 61;
-const SKILL_DONUT_CIRCUMFERENCE = 2 * Math.PI * SKILL_DONUT_RADIUS;
 
 function ProjectArtwork({ project, modal = false }: { project: Project; modal?: boolean }) {
   const image = project.coverImage ?? project.image;
