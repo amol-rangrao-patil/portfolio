@@ -14,7 +14,7 @@
 
 
 /* Full-page owner workspace: editors and content lists stay inline, never in nested popups. */
-.admin-workspace{position:fixed;inset:0;z-index:1200;overflow:auto;background:#f6f7fb;color:#202438}
+.admin-workspace{position:relative;width:100%;min-height:100vh;overflow:visible;background:#f6f7fb;color:#202438}
 .admin-workspace-inner{min-height:100%;display:flex;flex-direction:column}
 .admin-workspace-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(18px,4vw,56px);background:#fff;border-bottom:1px solid #e8e8ef;box-shadow:0 3px 14px #2024380a}
 .admin-workspace-header h1{margin:4px 0;font-size:26px}.admin-workspace-header p{margin:0;color:#727487;font-size:12px}
@@ -47,3 +47,5 @@
 @media(max-width:760px){.admin-workspace-header{align-items:flex-start}.admin-section-grid{grid-template-columns:1fr}.admin-editor-grid{grid-template-columns:1fr}.admin-editor-full{grid-column:auto}.admin-workspace-main{padding:16px}.admin-editor-section,.admin-all-content,.admin-settings{padding:16px}}
 
 .managed-section-groups{display:grid;gap:20px}.managed-section-group>h3{font-size:14px;margin:0 0 10px;color:#4f476d}.managed-section-group .managed-content-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.managed-content-card h4{font-size:14px;margin:0 0 8px;color:#28263a}
+
+.admin-workspace-inner{width:100%;max-width:100%;margin:0 auto}
