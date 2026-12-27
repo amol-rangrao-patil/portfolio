@@ -5529,3 +5529,39 @@ body,
 
 /* Keep every skill chart available at tablet widths as well. */
 .skill-count-card { display: block; }
+
+.format-select-button {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.format-select-button:focus-visible,
+.format-legend-button:focus-visible,
+.format-line-wrap circle:focus-visible {
+  outline: 2px solid #7159df;
+  outline-offset: 3px;
+}
+.format-legend li { min-width: 0; }
+.format-legend-button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  border: 0;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.format-legend-button:hover { background: #f1effb; }
+.format-legend-button span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.format-line-wrap circle { cursor: pointer; }
+.format-line-wrap circle:focus-visible { stroke: #fff; stroke-width: 3; }
