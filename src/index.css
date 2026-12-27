@@ -2495,9 +2495,7 @@ html, body, *, *::before, *::after {
 }
 
 @media (max-width: 850px) {
-  .skill-count-card {
-    display: none;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4116,14 +4114,12 @@ body,
 }
 .skills-total strong { color:#6048cf; }
 .skill-visual-card,
-.skill-count-card,
 .skill-table-card {
   border: 1px solid #e6e4f1;
   border-radius: 19px;
   box-shadow: 0 10px 28px rgba(41,41,67,.055);
 }
 .skill-visual-card-heading h3,
-.skill-count-card h3,
 .skill-table-card h3 { letter-spacing:-.025em; }
 .skill-donut-legend-item,
 .skill-column-item,
