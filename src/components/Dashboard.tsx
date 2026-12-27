@@ -87,13 +87,15 @@ function ChartFormatSwitcher({
 }) {
   return (
     <div className="chart-format-switcher" role="group" aria-label="Choose chart format">
-      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }) => (
+      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }, index) => (
         <button
           key={option}
           type="button"
           className={`chart-format-button ${value === option ? "is-active" : ""}`}
+          style={{ zIndex: value === option ? CHART_FORMAT_OPTIONS.length + 1 : index + 1 }}
           onClick={() => onChange(option)}
           aria-pressed={value === option}
+          aria-label={`Show as ${label.toLowerCase()}`}
           title={`Show as ${label.toLowerCase()}`}
         >
           <Icon size={14} aria-hidden="true" />
@@ -855,6 +857,33 @@ export function Dashboard() {
                 </div>
               </div>
             </div>
+          </section>
+
+          <section className="portfolio-stat-grid dashboard-section reveal-on-scroll" aria-label="Portfolio highlights">
+            <article className="portfolio-stat-card">
+              <span className="portfolio-stat-icon"><BarChart3 size={19} aria-hidden="true" /></span>
+              <span className="portfolio-stat-value">{PROJECTS.length}</span>
+              <span className="portfolio-stat-label">Featured projects</span>
+              <span className="portfolio-stat-note">Selected work & case studies</span>
+            </article>
+            <article className="portfolio-stat-card">
+              <span className="portfolio-stat-icon"><Code2 size={19} aria-hidden="true" /></span>
+              <span className="portfolio-stat-value">{SKILLS.length}</span>
+              <span className="portfolio-stat-label">Technical skills</span>
+              <span className="portfolio-stat-note">Across {SKILL_CATEGORY_DETAILS.length} skill areas</span>
+            </article>
+            <article className="portfolio-stat-card">
+              <span className="portfolio-stat-icon"><BriefcaseBusiness size={19} aria-hidden="true" /></span>
+              <span className="portfolio-stat-value">{EXPERIENCES.length}</span>
+              <span className="portfolio-stat-label">Experience entries</span>
+              <span className="portfolio-stat-note">Internships & contributions</span>
+            </article>
+            <article className="portfolio-stat-card">
+              <span className="portfolio-stat-icon"><Award size={19} aria-hidden="true" /></span>
+              <span className="portfolio-stat-value">{ACHIEVEMENTS.length}</span>
+              <span className="portfolio-stat-label">Achievements</span>
+              <span className="portfolio-stat-note">Credentials & milestones</span>
+            </article>
           </section>
 
           <section id="analytics" className="analytics-grid dashboard-section reveal-on-scroll" aria-label="Portfolio analytics">
