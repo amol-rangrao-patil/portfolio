@@ -44,6 +44,8 @@ import type { LucideIcon } from "lucide-react";
 import { ACHIEVEMENTS, EXPERIENCES, PROJECTS, SKILLS, SOFT_SKILLS } from "../constants";
 import type { Project, Skill, SoftSkill } from "../types";
 import { AdminPortal } from "./AdminPortal";
+import { PortfolioVisualizations } from "./PortfolioVisualizations";
+import { ManagedContent } from "./ManagedContent";
 import "../admin.css";
 
 type SectionId =
@@ -860,6 +862,12 @@ export function Dashboard() {
             </article>
           </section>
 
+          <PortfolioVisualizations
+            projects={projectBreakdown.map(({ category, count }) => ({ label: category, count }))}
+            skills={skillDistribution.map(({ category, count }) => ({ label: category, count }))}
+            achievements={achievementBreakdown.map(({ category, count }) => ({ label: category, count }))}
+          />
+
           <section id="about" className="panel about-panel dashboard-section reveal-on-scroll">
             <div className="section-heading">
               <div><div className="section-kicker">A LITTLE ABOUT ME</div><h2>Curious about the <span>why behind the data.</span></h2></div>
@@ -880,6 +888,8 @@ export function Dashboard() {
               </div>
             </div>
           </section>
+
+          <ManagedContent />
 
           <section id="skills" className="skills-dashboard dashboard-section reveal-on-scroll">
             <div className="skills-section-heading">
