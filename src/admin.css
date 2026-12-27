@@ -11,3 +11,39 @@
 .topbar-view-switch{display:flex;align-items:center;gap:7px;padding:0 8px;color:var(--text-muted,#777);font-size:11px;font-weight:700;white-space:nowrap}
 .topbar-view-switch select{max-width:145px;padding:8px 26px 8px 10px;border:1px solid #dedbea;border-radius:8px;background:#fff;color:#302b45;font:inherit;font-size:11px;cursor:pointer}
 @media(max-width:1199px){.topbar-view-switch{width:100%;justify-content:center;margin:6px 0}.topbar-view-switch select{max-width:180px}}
+
+
+/* Full-page owner workspace: editors and content lists stay inline, never in nested popups. */
+.admin-workspace{position:fixed;inset:0;z-index:1200;overflow:auto;background:#f6f7fb;color:#202438}
+.admin-workspace-inner{min-height:100%;display:flex;flex-direction:column}
+.admin-workspace-header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px clamp(18px,4vw,56px);background:#fff;border-bottom:1px solid #e8e8ef;box-shadow:0 3px 14px #2024380a}
+.admin-workspace-header h1{margin:4px 0;font-size:26px}.admin-workspace-header p{margin:0;color:#727487;font-size:12px}
+.admin-workspace-main{width:min(1280px,100%);margin:0 auto;padding:26px clamp(16px,4vw,48px);display:grid;gap:22px;flex:1}
+.admin-login-card{position:relative;width:min(440px,100%);padding:32px;background:#fff;border-radius:18px;box-shadow:0 20px 70px #0003;color:#202438}
+.admin-login-card h2{margin:8px 0 20px}.admin-login-card p{color:#65697a;font-size:13px}
+.admin-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.admin-panel-heading h2{margin:4px 0;font-size:21px}.admin-total{font-size:12px;color:#777}
+.admin-editor-section,.admin-all-content,.admin-settings{padding:22px;background:#fff;border:1px solid #e9e9f1;border-radius:15px}
+.admin-editor-grid{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.admin-editor-grid label{font-size:12px;font-weight:700;color:#555}
+.admin-editor-full{grid-column:1/-1}
+.admin-editor-grid .admin-field{box-sizing:border-box}
+.admin-actions button,.admin-workspace-header button{display:inline-flex;align-items:center;gap:7px}
+.admin-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-section-container{min-width:0;border:1px solid #e9e9f1;border-radius:12px;padding:14px;background:#fff}
+.admin-section-container>header{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #f0eff5}
+.admin-section-container>header h3{margin:0;font-size:14px}.admin-section-container>header span{font-size:11px;color:#7259df;background:#f2efff;padding:4px 8px;border-radius:20px}
+.admin-empty{font-size:12px;color:#999;margin:14px 0 4px}
+.admin-section-items{display:grid;gap:8px;margin-top:10px}
+.admin-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:11px;border:1px solid #f0eff5;border-radius:9px}
+.admin-item-copy{min-width:0}.admin-item-copy strong{font-size:13px}.admin-item-copy p{margin:5px 0 0;font-size:12px;color:#717486;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-icon-actions{display:flex;gap:6px;flex-shrink:0}
+.admin-icon-actions button{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.admin-icon-edit{border:1px solid #e1dcfa;background:#f7f5ff;color:#6047c5}
+.admin-icon-delete{border:1px solid #f5dada;background:#fff5f5;color:#b42318}
+.admin-settings{margin-top:0}.admin-settings .admin-field{max-width:380px}
+.admin-workspace-footer{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(18px,4vw,56px);background:#fff;border-top:1px solid #e8e8ef;color:#858796;font-size:11px}
+.admin-logout{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:0;border-radius:9px;background:#202438;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:760px){.admin-workspace-header{align-items:flex-start}.admin-section-grid{grid-template-columns:1fr}.admin-editor-grid{grid-template-columns:1fr}.admin-editor-full{grid-column:auto}.admin-workspace-main{padding:16px}.admin-editor-section,.admin-all-content,.admin-settings{padding:16px}}
+
+.managed-section-groups{display:grid;gap:20px}.managed-section-group>h3{font-size:14px;margin:0 0 10px;color:#4f476d}.managed-section-group .managed-content-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.managed-content-card h4{font-size:14px;margin:0 0 8px;color:#28263a}
