@@ -397,7 +397,6 @@ export function Dashboard() {
   const [snapshotChartFormat, setSnapshotChartFormat] = useState<ChartFormat>("bar");
   const [achievementChartFormat, setAchievementChartFormat] = useState<ChartFormat>("bar");
   const [skillMixFormat, setSkillMixFormat] = useState<ChartFormat>("donut");
-  const [skillCountFormat, setSkillCountFormat] = useState<ChartFormat>("bar");
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -945,7 +944,7 @@ export function Dashboard() {
               <div>
                 <div className="section-kicker">TOOLKIT</div>
                 <h2>Skills &amp; <span>strengths.</span></h2>
-                <p>Tools I use to explore data, build clear visuals, and share useful findings.</p>
+                <p>A focused overview of my programming, data, cloud, and AI toolkit.</p>
               </div>
               <div className="skills-total" aria-label={`${SKILLS.length} technical skills across ${SKILL_CATEGORY_DETAILS.length} categories`}>
                 <strong>{SKILLS.length}</strong>
@@ -958,8 +957,8 @@ export function Dashboard() {
                 <article className="skill-visual-card" aria-labelledby="skill-mix-title">
                   <div className="skill-visual-card-heading">
                     <div>
-                      <span className="section-kicker">CAPABILITY MIX</span>
-                      <h3 id="skill-mix-title">Skills by area</h3>
+                      <span className="section-kicker">SKILL DISTRIBUTION</span>
+                      <h3 id="skill-mix-title">Technical skills by area</h3>
                     </div>
                     <ChartFormatSwitcher value={skillMixFormat} onChange={setSkillMixFormat} />
                   </div>
@@ -972,22 +971,6 @@ export function Dashboard() {
                   <p className="skill-chart-note" id="skills-data-note">Chart shows listed skill counts, not proficiency ratings.</p>
                 </article>
 
-                <article className="skill-count-card" aria-labelledby="skill-count-title">
-                  <div className="skill-visual-card-heading">
-                    <div>
-                      <span className="section-kicker">LISTED SKILLS</span>
-                      <h3 id="skill-count-title">Tool count by area</h3>
-                    </div>
-                    <ChartFormatSwitcher value={skillCountFormat} onChange={setSkillCountFormat} />
-                  </div>
-                  <DistributionView
-                    items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
-                    format={skillCountFormat}
-                    totalLabel="skills"
-                    onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
-                  />
-                  <p className="skill-chart-note">Counts reflect listed tools and concepts—not proficiency.</p>
-                </article>
               </div>
 
               <article className="skill-table-card" aria-labelledby="skill-inventory-title">
