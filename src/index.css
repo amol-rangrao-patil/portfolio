@@ -2412,29 +2412,11 @@ html, body, *, *::before, *::after {
   gap: 16px;
 }
 
-.skill-count-card {
-  min-width: 0;
-  padding: 21px;
-  border: 1px solid rgba(255, 255, 255, .82);
-  border-radius: 17px;
-  background: var(--season-surface);
-  box-shadow: 0 12px 32px rgba(27, 55, 48, .08);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-}
 
-.skill-count-card .skill-visual-card-heading h3 {
-  font-size: 16px;
-}
 
-.skill-count-chart {
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 5px;
-  height: 220px;
-  margin-top: 17px;
-}
+
+
+
 
 .skill-column-item {
   display: grid;
@@ -2506,9 +2488,7 @@ html, body, *, *::before, *::after {
   overflow-wrap: anywhere;
 }
 
-.skill-count-card .skill-chart-note {
-  margin-top: 12px;
-}
+
 
 @keyframes skill-column-rise {
   to { transform: scaleY(1); }
@@ -3307,9 +3287,7 @@ html, body, *, *::before, *::after {
   animation: content-pop-in 650ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-.skills-analytics-grid.is-visible .skill-count-card {
-  animation: content-enter-left 650ms 90ms cubic-bezier(.2, .7, .2, 1) both;
-}
+
 
 .skills-analytics-grid.is-visible .skill-table-card {
   animation: content-enter-right 700ms 150ms cubic-bezier(.2, .7, .2, 1) both;
@@ -3386,7 +3364,6 @@ html, body, *, *::before, *::after {
   #about.is-visible .analysis-approach,
   #projects.is-visible .project-card,
   .skills-analytics-grid.is-visible .skill-visual-card,
-  .skills-analytics-grid.is-visible .skill-count-card,
   .skills-analytics-grid.is-visible .skill-table-card,
   .soft-interests-panel.is-visible .soft-interests-column,
   #achievements.is-visible .highlight-card,
@@ -5517,7 +5494,6 @@ body,
   .skills-section-heading { align-items: flex-start; }
   .skills-total { min-width: 110px; padding: 9px; }
   .skills-total strong { font-size: 24px; }
-  .skill-count-card { display: block !important; }
 }
 @media (max-width: 420px) {
   .chart-format-button span { display: none; }
@@ -5526,9 +5502,6 @@ body,
   .skills-section-heading { flex-direction: column; }
   .skills-total { align-self: flex-start; }
 }
-
-/* Keep every skill chart available at tablet widths as well. */
-.skill-count-card { display: block; }
 
 .format-select-button {
   width: 100%;
