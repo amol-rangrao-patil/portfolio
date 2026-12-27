@@ -889,45 +889,6 @@ export function Dashboard() {
             </article>
           </section>
 
-          <section id="analytics" className="analytics-grid dashboard-section reveal-on-scroll" aria-label="Portfolio analytics">
-            <article className="panel analytics-panel project-mix-panel">
-              <div className="analytics-heading">
-                <div>
-                  <div className="section-kicker">PORTFOLIO ANALYTICS</div>
-                  <h2>Work by <span>focus area.</span></h2>
-                  <p>How the {PROJECTS.length} featured projects are distributed.</p>
-                </div>
-                <ChartFormatSwitcher value={projectChartFormat} onChange={setProjectChartFormat} />
-              </div>
-              <DistributionView
-                items={projectBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: PROJECT_CHART_COLORS[index] }))}
-                format={projectChartFormat}
-                totalLabel="projects"
-                onSelect={(item) => focusProjectCategory(item.label, item.value, item.color)}
-              />
-            </article>
-
-            <article className="panel analytics-panel achievement-distribution-panel">
-              <div className="analytics-heading">
-                <div>
-                  <div className="section-kicker">ACHIEVEMENT MIX</div>
-                  <h2>Recognition by <span>category.</span></h2>
-                  <p>{ACHIEVEMENTS.length} listed milestones grouped by their recorded category.</p>
-                </div>
-                <ChartFormatSwitcher value={achievementChartFormat} onChange={setAchievementChartFormat} />
-              </div>
-              <DistributionView
-                items={achievementBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: ACHIEVEMENT_CHART_COLORS[index] }))}
-                format={achievementChartFormat}
-                totalLabel="milestones"
-                onSelect={(item) => focusAchievementCategory(item.label, item.value, item.color)}
-              />
-              <button className="analytics-link" onClick={() => scrollTo("achievements")}>
-                Explore all {ACHIEVEMENTS.length} achievements <ArrowRight size={15} />
-              </button>
-            </article>
-          </section>
-
           <section id="about" className="panel about-panel dashboard-section reveal-on-scroll">
             <div className="section-heading">
               <div><div className="section-kicker">A LITTLE ABOUT ME</div><h2>Curious about the <span>why behind the data.</span></h2></div>
@@ -1006,14 +967,9 @@ export function Dashboard() {
                               </div>
                             </td>
                             <td>
-                              <button
-                                type="button"
-                                className="skill-count-cell"
-                                onClick={() => focusSkillCategory(category, categorySkills.length, SKILL_CHART_COLORS[categoryIndex])}
-                                aria-label={`Focus on ${category}: ${categorySkills.length} listed skills`}
-                              >
-                                <strong>{categorySkills.length}</strong>
-                              </button>
+                              <span className="skill-count-value" aria-label={`${categorySkills.length} listed skills`}>
+                                {categorySkills.length}
+                              </span>
                             </td>
                           </tr>
                         );
@@ -1120,6 +1076,22 @@ export function Dashboard() {
               <span className="section-count">{visibleProjects.length} projects <ArrowDownRight size={15} /></span>
             </div>
             <p className="projects-intro">Internship work, a real-world job simulation, dashboards and a few personal builds. Open a case study to see the brief, approach and deliverable.</p>
+            <div className="section-analytics-card project-section-analytics">            <article className="panel analytics-panel project-mix-panel">
+              <div className="analytics-heading">
+                <div>
+                  <div className="section-kicker">PORTFOLIO ANALYTICS</div>
+                  <h2>Work by <span>focus area.</span></h2>
+                  <p>How the {PROJECTS.length} featured projects are distributed.</p>
+                </div>
+                <ChartFormatSwitcher value={projectChartFormat} onChange={setProjectChartFormat} />
+              </div>
+              <DistributionView
+                items={projectBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: PROJECT_CHART_COLORS[index] }))}
+                format={projectChartFormat}
+                totalLabel="projects"
+                onSelect={(item) => focusProjectCategory(item.label, item.value, item.color)}
+              />
+            </article></div>
             <div className="filter-row" aria-label="Filter projects">
               {PROJECT_FILTERS.map((filter) => (
                 <button
@@ -1218,6 +1190,26 @@ export function Dashboard() {
               <div><div className="section-kicker">CERTIFICATES &amp; MILESTONES</div><h2>Credentials and moments <span>that matter.</span></h2></div>
               <Award className="highlights-award" size={24} />
             </div>
+            <div className="section-analytics-card achievement-section-analytics">            <article className="panel analytics-panel achievement-distribution-panel">
+              <div className="analytics-heading">
+                <div>
+                  <div className="section-kicker">ACHIEVEMENT MIX</div>
+                  <h2>Recognition by <span>category.</span></h2>
+                  <p>{ACHIEVEMENTS.length} listed milestones grouped by their recorded category.</p>
+                </div>
+                <ChartFormatSwitcher value={achievementChartFormat} onChange={setAchievementChartFormat} />
+              </div>
+              <DistributionView
+                items={achievementBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: ACHIEVEMENT_CHART_COLORS[index] }))}
+                format={achievementChartFormat}
+                totalLabel="milestones"
+                onSelect={(item) => focusAchievementCategory(item.label, item.value, item.color)}
+              />
+              <button className="analytics-link" onClick={() => scrollTo("achievements")}>
+                Explore all {ACHIEVEMENTS.length} achievements <ArrowRight size={15} />
+              </button>
+            </article>
+</div>
             <div className="filter-row milestone-filter-row" aria-label="Filter milestones">
               {MILESTONE_FILTERS.map((filter) => (
                 <button
