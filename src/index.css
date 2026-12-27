@@ -1909,7 +1909,7 @@ html, body, *, *::before, *::after {
 
 .skills-analytics-grid {
   display: grid;
-  grid-template-columns: minmax(280px, .82fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, .8fr);
   gap: 16px;
   margin-bottom: 18px;
 }
@@ -5971,3 +5971,26 @@ body,
     gap: 8px;
   }
 }
+
+
+/* Compact, data-led skills analysis panel */
+.skill-analysis-card { align-self: stretch; }
+.skill-analysis-card .skill-visual-card-heading { padding: 0 0 16px !important; }
+.skill-analysis-card .skill-visual-card-heading p { margin: 7px 0 0; font-size: 12px; line-height: 1.6; }
+.skill-analysis-icon {
+  display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center;
+  border: 1px solid #e6e1fb; border-radius: 12px; color: #6048cf; background: #f2efff;
+}
+.skill-analysis-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 4px 0 18px; }
+.skill-analysis-metrics > div { padding: 13px; border: 1px solid #eeecf7; border-radius: 14px; background: #f8f7ff; }
+.skill-analysis-metrics span, .skill-analysis-insight small { display: block; color: #777990; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.skill-analysis-metrics strong { display: block; margin-top: 5px; color: #292943; font: 800 25px/1.1 "Manrope",sans-serif; }
+.skill-analysis-insights { display: grid; gap: 14px; }
+.skill-analysis-insight { display: flex; align-items: flex-start; gap: 10px; }
+.skill-analysis-dot { width: 9px; height: 9px; flex: 0 0 auto; margin-top: 4px; border-radius: 50%; background: #7159df; box-shadow: 0 0 0 4px #f0edff; }
+.skill-analysis-dot-muted { background: #159c9a; box-shadow: 0 0 0 4px #e8f7f5; }
+.skill-analysis-insight strong { display: block; margin-top: 4px; color: #343650; font-size: 12px; line-height: 1.4; }
+.skill-analysis-insight p { margin: 3px 0 0; color: #777990; font-size: 11px; }
+.skill-analysis-note { margin: 17px 0 0; padding-top: 13px; border-top: 1px solid #eeecf7; color: #777990; font-size: 10px; line-height: 1.55; }
+@media (max-width: 850px) { .skills-analytics-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 620px) { .skill-analysis-card { padding: 16px; } }
