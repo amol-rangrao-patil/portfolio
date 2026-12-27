@@ -5899,3 +5899,75 @@ body,
     transition: none !important;
   }
 }
+
+
+/* Analytics layout aligned to the compact portfolio overview reference */
+.portfolio-stat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.portfolio-stat-card {
+  min-height: 82px;
+  padding: 14px 16px;
+  border-radius: 15px;
+}
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "projects ."
+    "achievements achievements";
+  align-items: start;
+  gap: 14px;
+  margin-top: 0;
+}
+.project-mix-panel {
+  grid-area: projects;
+  width: 100%;
+  min-height: 218px;
+  align-self: start;
+}
+.achievement-distribution-panel {
+  grid-area: achievements;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+.project-mix-panel .format-donut-layout {
+  grid-template-columns: minmax(105px, .72fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+.project-mix-panel .format-donut-wrap { width: min(100%, 142px); }
+.project-mix-panel .format-legend { gap: 5px; }
+.project-mix-panel .format-legend-button { padding: 2px 3px; }
+.achievement-distribution-panel .format-bars {
+  gap: 10px;
+  margin-top: 14px;
+}
+.achievement-distribution-panel .format-bar-row {
+  grid-template-columns: minmax(125px, .34fr) minmax(0, 1.6fr) 24px;
+  gap: 12px;
+}
+.achievement-distribution-panel .format-bar-track { height: 8px; }
+.achievement-distribution-panel .analytics-link { margin-top: 12px; }
+@media (max-width: 850px) {
+  .analytics-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "projects" "achievements";
+  }
+  .achievement-distribution-panel { grid-column: auto; }
+  .project-mix-panel { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .portfolio-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .portfolio-stat-card { min-height: 76px; padding: 12px; }
+  .project-mix-panel .format-donut-layout { grid-template-columns: minmax(0, 1fr); }
+  .project-mix-panel .format-donut-wrap { width: min(100%, 150px); }
+  .achievement-distribution-panel .format-bar-row {
+    grid-template-columns: minmax(88px, .8fr) minmax(0, 1.4fr) 20px;
+    gap: 8px;
+  }
+}
