@@ -97,7 +97,6 @@ function ChartFormatSwitcher({
           title={`Show as ${label.toLowerCase()}`}
         >
           <Icon size={14} aria-hidden="true" />
-          <span>{label}</span>
         </button>
       ))}
     </div>
@@ -396,7 +395,6 @@ export function Dashboard() {
   const [projectChartFormat, setProjectChartFormat] = useState<ChartFormat>("donut");
   const [snapshotChartFormat, setSnapshotChartFormat] = useState<ChartFormat>("bar");
   const [achievementChartFormat, setAchievementChartFormat] = useState<ChartFormat>("bar");
-  const [skillMixFormat, setSkillMixFormat] = useState<ChartFormat>("donut");
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -953,27 +951,7 @@ export function Dashboard() {
             </div>
 
             <div className="skills-analytics-grid reveal-on-scroll">
-              <div className="skill-visual-column">
-                <article className="skill-visual-card" aria-labelledby="skill-mix-title">
-                  <div className="skill-visual-card-heading">
-                    <div>
-                      <span className="section-kicker">SKILL DISTRIBUTION</span>
-                      <h3 id="skill-mix-title">Technical skills by area</h3>
-                    </div>
-                    <ChartFormatSwitcher value={skillMixFormat} onChange={setSkillMixFormat} />
-                  </div>
-                  <DistributionView
-                    items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
-                    format={skillMixFormat}
-                    totalLabel="skills"
-                    onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
-                  />
-                  <p className="skill-chart-note" id="skills-data-note">Chart shows listed skill counts, not proficiency ratings.</p>
-                </article>
-
-              </div>
-
-              <article className="skill-table-card" aria-labelledby="skill-inventory-title">
+              <article className="skill-table-card" style={{ gridColumn: "1 / -1" }} aria-labelledby="skill-inventory-title">
                 <div className="skill-visual-card-heading">
                   <div>
                     <span className="section-kicker">SKILL INVENTORY</span>
@@ -982,7 +960,7 @@ export function Dashboard() {
                   <span className="skill-inventory-count">{SKILL_CATEGORY_DETAILS.length} areas</span>
                 </div>
                 <div className="skill-table-wrap">
-                  <table className="skill-table" aria-describedby="skills-data-note">
+                  <table className="skill-table">
                     <thead>
                       <tr><th scope="col">Skill area</th><th scope="col">Listed skills</th><th scope="col">Count</th></tr>
                     </thead>
