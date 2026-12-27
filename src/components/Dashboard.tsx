@@ -984,6 +984,7 @@ export function Dashboard() {
                     items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
                     format={skillCountFormat}
                     totalLabel="skills"
+                    onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
                   />
                   <p className="skill-chart-note">Counts reflect listed tools and concepts—not proficiency.</p>
                 </article>
