@@ -67,6 +67,140 @@ type ChartFocus = {
   color: string;
   relatedItems: string[];
 };
+
+type ChartFormat = "donut" | "bar" | "line" | "table";
+type DistributionItem = { label: string; value: number; color: string };
+
+const CHART_FORMAT_OPTIONS: { value: ChartFormat; label: string; icon: LucideIcon }[] = [
+  { value: "donut", label: "Donut", icon: PieChart },
+  { value: "bar", label: "Bars", icon: BarChart3 },
+  { value: "line", label: "Line", icon: LineChart },
+  { value: "table", label: "Table", icon: Table },
+];
+
+function ChartFormatSwitcher({
+  value,
+  onChange,
+}: {
+  value: ChartFormat;
+  onChange: (format: ChartFormat) => void;
+}) {
+  return (
+    <div className="chart-format-switcher" role="group" aria-label="Choose chart format">
+      {CHART_FORMAT_OPTIONS.map(({ value: option, label, icon: Icon }) => (
+        <button
+          key={option}
+          type="button"
+          className={`chart-format-button ${value === option ? "is-active" : ""}`}
+          onClick={() => onChange(option)}
+          aria-pressed={value === option}
+          title={`Show as ${label.toLowerCase()}`}
+        >
+          <Icon size={14} aria-hidden="true" />
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function DistributionView({
+  items,
+  format,
+  totalLabel,
+  onSelect,
+}: {
+  items: DistributionItem[];
+  format: ChartFormat;
+  totalLabel: string;
+  onSelect?: (item: DistributionItem) => void;
+}) {
+  const total = items.reduce((sum, item) => sum + item.value, 0);
+  const max = Math.max(...items.map((item) => item.value), 1);
+  const radius = 48;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+
+  if (format === "table") {
+    return (
+      <div className="format-table-wrap">
+        <table className="format-table">
+          <thead><tr><th>Category</th><th>Count</th><th>Share</th></tr></thead>
+          <tbody>
+            {items.map((item) => (
+              <tr key={item.label}>
+                <th scope="row"><button type="button" className="format-table-label format-select-button" onClick={() => onSelect?.(item)}><i style={{ backgroundColor: item.color }} />{item.label}</button></th>
+                <td>{item.value}</td>
+                <td>{total ? Math.round((item.value / total) * 100) : 0}%</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th>Total {totalLabel}</th><td>{total}</td><td>100%</td></tr></tfoot>
+        </table>
+      </div>
+    );
+  }
+
+  if (format === "donut") {
+    return (
+      <div className="format-donut-layout">
+        <div className="format-donut-wrap">
+          <svg viewBox="0 0 120 120" role="img" aria-label={`${total} ${totalLabel} across ${items.length} categories`}>
+            <circle className="format-donut-track" cx="60" cy="60" r={radius} />
+            <g transform="rotate(-90 60 60)">
+              {items.map((item) => {
+                const length = total ? (item.value / total) * circumference : 0;
+                const currentOffset = offset;
+                offset += length;
+                return <circle key={item.label} className="format-donut-segment" cx="60" cy="60" r={radius} stroke={item.color} strokeDasharray={`${length} ${circumference - length}`} strokeDashoffset={-currentOffset} />;
+              })}
+            </g>
+          </svg>
+          <div className="format-donut-center"><strong>{total}</strong><span>{totalLabel}</span></div>
+        </div>
+        <ul className="format-legend">
+          {items.map((item) => <li key={item.label}><button type="button" className="format-legend-button" onClick={() => onSelect?.(item)}><i style={{ backgroundColor: item.color }} /><span>{item.label}</span><strong>{item.value}</strong></button></li>)}
+        </ul>
+      </div>
+    );
+  }
+
+  if (format === "line") {
+    const points = items.map((item, index) => {
+      const x = items.length === 1 ? 300 : 24 + (index * 552) / (items.length - 1);
+      const y = 176 - (item.value / max) * 138;
+      return `${x},${y}`;
+    }).join(" ");
+    return (
+      <div className="format-line-wrap">
+        <svg viewBox="0 0 600 205" role="img" aria-label={`${totalLabel} by category line chart`}>
+          <path className="format-line-grid" d="M20 38H580 M20 107H580 M20 176H580" />
+          <polyline className="format-line-path" points={points} />
+          {items.map((item, index) => {
+            const x = items.length === 1 ? 300 : 24 + (index * 552) / (items.length - 1);
+            const y = 176 - (item.value / max) * 138;
+            return <circle key={item.label} cx={x} cy={y} r="5" fill={item.color} role={onSelect ? "button" : undefined} tabIndex={onSelect ? 0 : undefined} onClick={() => onSelect?.(item)} onKeyDown={(event) => { if (onSelect && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); onSelect(item); } }}><title>{item.label}: {item.value}</title></circle>;
+          })}
+        </svg>
+        <div className="format-line-labels" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>{items.map((item) => <span key={item.label} title={item.label}>{item.label}</span>)}</div>
+        <div className="format-line-values" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>{items.map((item) => <strong key={item.label}>{item.value}</strong>)}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="format-bars">
+      {items.map((item) => (
+        <button type="button" className="format-bar-row format-select-button" key={item.label} onClick={() => onSelect?.(item)}>
+          <span className="format-bar-label">{item.label}</span>
+          <span className="format-bar-track"><span style={{ width: `${(item.value / max) * 100}%`, backgroundColor: item.color }} /></span>
+          <strong>{item.value}</strong>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "overview", label: "Home" },
   { id: "about", label: "About" },
@@ -259,6 +393,10 @@ export function Dashboard() {
   const [milestoneFilter, setMilestoneFilter] = useState<MilestoneFilter>("All milestones");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [chartFocus, setChartFocus] = useState<ChartFocus | null>(null);
+  const [projectChartFormat, setProjectChartFormat] = useState<ChartFormat>("donut");
+  const [snapshotChartFormat, setSnapshotChartFormat] = useState<ChartFormat>("bar");
+  const [achievementChartFormat, setAchievementChartFormat] = useState<ChartFormat>("bar");
+  const [skillMixFormat, setSkillMixFormat] = useState<ChartFormat>("donut");
   const [resumeNoticeOpen, setResumeNoticeOpen] = useState(false);
   const modalCloseRef = useRef<HTMLButtonElement>(null);
   const chartFocusCloseRef = useRef<HTMLButtonElement>(null);
@@ -729,59 +867,14 @@ export function Dashboard() {
                   <h2>Work by <span>focus area.</span></h2>
                   <p>How the {PROJECTS.length} featured projects are distributed.</p>
                 </div>
-                <span className="analytics-heading-icon"><PieChart size={18} /></span>
+                <ChartFormatSwitcher value={projectChartFormat} onChange={setProjectChartFormat} />
               </div>
-              <div className="project-mix-content">
-                <div
-                  className="project-donut-wrap"
-                >
-                  <svg viewBox="0 0 140 140" role="group" aria-label="Projects by focus area">
-                    <circle className="project-donut-track" cx="70" cy="70" r={PROJECT_DONUT_RADIUS} aria-hidden="true" />
-                    {projectSegments.map(({ category, count, color, dashLength, dashOffset }) => (
-                      <circle
-                        key={category}
-                        className="project-donut-segment"
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${category}: ${count} projects`}
-                        cx="70"
-                        cy="70"
-                        r={PROJECT_DONUT_RADIUS}
-                        transform="rotate(-90 70 70)"
-                        stroke={color}
-                        strokeDasharray={`${dashLength} ${PROJECT_DONUT_CIRCUMFERENCE - dashLength}`}
-                        strokeDashoffset={dashOffset}
-                        onClick={() => focusProjectCategory(category, count, color)}
-                        onKeyDown={(event) => {
-                          if (event.key === "Enter" || event.key === " ") {
-                            event.preventDefault();
-                            focusProjectCategory(category, count, color);
-                          }
-                        }}
-                      />
-                    ))}
-                  </svg>
-                  <div className="project-donut-center">
-                    <strong>{PROJECTS.length.toString().padStart(2, "0")}</strong>
-                    <span>projects</span>
-                  </div>
-                </div>
-                <ul className="project-legend">
-                  {projectBreakdown.map(({ category, count }, index) => (
-                    <li key={category}>
-                      <button
-                        className="project-legend-item"
-                        onClick={() => focusProjectCategory(category, count, PROJECT_CHART_COLORS[index])}
-                        aria-label={`View ${count} ${category} ${count === 1 ? "project" : "projects"}`}
-                      >
-                        <span className="project-legend-dot" style={{ backgroundColor: PROJECT_CHART_COLORS[index] }} />
-                        <span>{category}</span>
-                        <strong>{count}</strong>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <DistributionView
+                items={projectBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: PROJECT_CHART_COLORS[index] }))}
+                format={projectChartFormat}
+                totalLabel="projects"
+                onSelect={(item) => focusProjectCategory(item.label, item.value, item.color)}
+              />
             </article>
 
             <article className="panel analytics-panel skill-distribution-panel">
@@ -791,30 +884,14 @@ export function Dashboard() {
                   <h2>Tools across <span>{SKILL_CATEGORY_DETAILS.length} areas.</span></h2>
                   <p>Bar length shows the number of listed skills, not proficiency.</p>
                 </div>
-                <span className="analytics-heading-icon"><BarChart3 size={18} /></span>
+                <ChartFormatSwitcher value={snapshotChartFormat} onChange={setSnapshotChartFormat} />
               </div>
-              <div className="skill-distribution-chart">
-                {skillDistribution.map(({ category, count }, index) => (
-                  <button
-                    className="skill-distribution-row"
-                    key={category}
-                    onClick={() => focusSkillCategory(category, count, SKILL_CHART_COLORS[index])}
-                    aria-label={`View ${count} ${category} skills`}
-                  >
-                    <span className="skill-distribution-label">{category}</span>
-                    <span className="skill-distribution-track">
-                      <span
-                        className="skill-distribution-bar"
-                        style={{
-                          width: `${(count / maxSkillCount) * 100}%`,
-                          backgroundColor: SKILL_CHART_COLORS[index],
-                        }}
-                      />
-                    </span>
-                    <strong>{count}</strong>
-                  </button>
-                ))}
-              </div>
+              <DistributionView
+                items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
+                format={snapshotChartFormat}
+                totalLabel="skills"
+                onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
+              />
               <button className="analytics-link" onClick={() => scrollTo("skills")}>
                 Explore all {SKILLS.length} skills <ArrowRight size={15} />
               </button>
@@ -827,30 +904,14 @@ export function Dashboard() {
                   <h2>Recognition by <span>category.</span></h2>
                   <p>{ACHIEVEMENTS.length} listed milestones grouped by their recorded category.</p>
                 </div>
-                <span className="analytics-heading-icon"><Award size={18} /></span>
+                <ChartFormatSwitcher value={achievementChartFormat} onChange={setAchievementChartFormat} />
               </div>
-              <div className="achievement-distribution-chart">
-                {achievementBreakdown.map(({ category, count }, index) => (
-                  <button
-                    className="achievement-distribution-row"
-                    key={category}
-                    onClick={() => focusAchievementCategory(category, count, ACHIEVEMENT_CHART_COLORS[index])}
-                    aria-label={`View ${count} ${category} ${count === 1 ? "achievement" : "achievements"}`}
-                  >
-                    <span className="achievement-distribution-label">{category}</span>
-                    <strong>{count}</strong>
-                    <span className="achievement-distribution-track" aria-hidden="true">
-                      <span
-                        className="achievement-distribution-bar"
-                        style={{
-                          width: `${(count / maxAchievementCount) * 100}%`,
-                          backgroundColor: ACHIEVEMENT_CHART_COLORS[index],
-                        }}
-                      />
-                    </span>
-                  </button>
-                ))}
-              </div>
+              <DistributionView
+                items={achievementBreakdown.map((item, index) => ({ label: item.category, value: item.count, color: ACHIEVEMENT_CHART_COLORS[index] }))}
+                format={achievementChartFormat}
+                totalLabel="milestones"
+                onSelect={(item) => focusAchievementCategory(item.label, item.value, item.color)}
+              />
               <button className="analytics-link" onClick={() => scrollTo("achievements")}>
                 Explore all {ACHIEVEMENTS.length} achievements <ArrowRight size={15} />
               </button>
@@ -883,7 +944,7 @@ export function Dashboard() {
               <div>
                 <div className="section-kicker">TOOLKIT</div>
                 <h2>Skills &amp; <span>strengths.</span></h2>
-                <p>Tools I use to explore data, build clear visuals, and share useful findings.</p>
+                <p>A focused overview of my programming, data, cloud, and AI toolkit.</p>
               </div>
               <div className="skills-total" aria-label={`${SKILLS.length} technical skills across ${SKILL_CATEGORY_DETAILS.length} categories`}>
                 <strong>{SKILLS.length}</strong>
@@ -896,98 +957,20 @@ export function Dashboard() {
                 <article className="skill-visual-card" aria-labelledby="skill-mix-title">
                   <div className="skill-visual-card-heading">
                     <div>
-                      <span className="section-kicker">CAPABILITY MIX</span>
-                      <h3 id="skill-mix-title">Skills by area</h3>
+                      <span className="section-kicker">SKILL DISTRIBUTION</span>
+                      <h3 id="skill-mix-title">Technical skills by area</h3>
                     </div>
-                    <span className="skill-visual-icon"><PieChart size={18} aria-hidden="true" /></span>
+                    <ChartFormatSwitcher value={skillMixFormat} onChange={setSkillMixFormat} />
                   </div>
-                  <div className="skill-donut-content">
-                    <div
-                      className="skill-donut-wrap"
-                    >
-                      <svg viewBox="0 0 160 160" role="group" aria-label="Skills by category">
-                        <circle className="skill-donut-track" cx="80" cy="80" r={SKILL_DONUT_RADIUS} aria-hidden="true" />
-                        {skillSegments.map(({ category, count, color, dashLength, dashOffset }) => (
-                          <circle
-                            key={category}
-                            className="skill-donut-segment"
-                            role="button"
-                            tabIndex={0}
-                            aria-label={`${category}: ${count} listed skills`}
-                            cx="80"
-                            cy="80"
-                            r={SKILL_DONUT_RADIUS}
-                            transform="rotate(-90 80 80)"
-                            stroke={color}
-                            strokeDasharray={`${dashLength} ${SKILL_DONUT_CIRCUMFERENCE - dashLength}`}
-                            strokeDashoffset={dashOffset}
-                            onClick={() => focusSkillCategory(category, count, color)}
-                            onKeyDown={(event) => {
-                              if (event.key === "Enter" || event.key === " ") {
-                                event.preventDefault();
-                                focusSkillCategory(category, count, color);
-                              }
-                            }}
-                          />
-                        ))}
-                      </svg>
-                      <div className="skill-donut-center">
-                        <strong>{SKILLS.length}</strong>
-                        <span>listed skills</span>
-                      </div>
-                    </div>
-                    <ul className="skill-donut-legend">
-                      {skillDistribution.map(({ category, count }, index) => (
-                        <li key={category}>
-                          <button
-                            className="skill-donut-legend-item"
-                            onClick={() => focusSkillCategory(category, count, SKILL_CHART_COLORS[index])}
-                            aria-label={`View ${count} ${category} skills in the table`}
-                          >
-                            <span className="skill-donut-legend-dot" style={{ backgroundColor: SKILL_CHART_COLORS[index] }} />
-                            <span>{category}</span>
-                            <strong>{count}</strong>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <DistributionView
+                    items={skillDistribution.map((item, index) => ({ label: item.category, value: item.count, color: SKILL_CHART_COLORS[index] }))}
+                    format={skillMixFormat}
+                    totalLabel="skills"
+                    onSelect={(item) => focusSkillCategory(item.label, item.value, item.color)}
+                  />
                   <p className="skill-chart-note" id="skills-data-note">Chart shows listed skill counts, not proficiency ratings.</p>
                 </article>
 
-                <article className="skill-count-card" aria-labelledby="skill-count-title">
-                  <div className="skill-visual-card-heading">
-                    <div>
-                      <span className="section-kicker">LISTED SKILLS</span>
-                      <h3 id="skill-count-title">Tool count by area</h3>
-                    </div>
-                    <span className="skill-inventory-count">{SKILLS.length} total</span>
-                  </div>
-                  <div
-                    className="skill-count-chart"
-                  >
-                    {skillDistribution.map(({ category, count }, index) => (
-                      <button
-                        type="button"
-                        className="skill-column-item"
-                        key={category}
-                        onClick={() => focusSkillCategory(category, count, SKILL_CHART_COLORS[index])}
-                        aria-label={`Focus on ${category}: ${count} listed skills`}
-                        title={category}
-                      >
-                        <strong className="skill-column-value">{count}</strong>
-                        <span className="skill-column-track">
-                          <span
-                            className="skill-column-fill"
-                            style={{ height: `${(count / maxSkillCount) * 100}%`, backgroundColor: SKILL_CHART_COLORS[index] }}
-                          />
-                        </span>
-                        <span className="skill-column-label">{SKILL_CHART_LABELS[category]}</span>
-                      </button>
-                    ))}
-                  </div>
-                  <p className="skill-chart-note">Counts reflect listed tools and concepts—not proficiency.</p>
-                </article>
               </div>
 
               <article className="skill-table-card" aria-labelledby="skill-inventory-title">
