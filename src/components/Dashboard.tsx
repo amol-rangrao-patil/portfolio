@@ -969,7 +969,7 @@ export function Dashboard() {
                   <div><span>Total skills</span><strong>{SKILLS.length}</strong></div>
                   <div><span>Skill areas</span><strong>{activeSkillAreas}</strong></div>
                 </div>
-                <div className="skill-analysis-chart" aria-label="Bar graph comparing listed skills in each skill area">
+                <div className="skill-analysis-chart" aria-label="Chart comparing listed skills in each skill area">
                   <div className="skill-analysis-chart-heading">
                     <div>
                       <strong>Skills by category</strong>
@@ -986,7 +986,6 @@ export function Dashboard() {
                     format={skillChartFormat}
                     totalLabel="skills"
                   />
-                  </div>
                 </div>
                 <div className="skill-analysis-insights">
                   <div className="skill-analysis-insight">
