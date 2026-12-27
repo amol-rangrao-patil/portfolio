@@ -34,8 +34,8 @@ export function AdminPortal({ onClose }: { onClose: () => void }) {
  const grouped=useMemo(()=>sections.map(section=>({section,items:items.filter(item=>item.section===section)})),[items]);
 
  useEffect(()=>onAuthStateChanged(auth,async next=>{
-   if(next&&(next.email!==OWNER||!next.emailVerified)){await signOut(auth);setUser(null);setError("Access denied. Sign in with the authorised verified Google account.");}
-   else setUser(next);
+   if(next && next.email?.toLowerCase() !== OWNER){setUser(null);setError("Access denied. Use the authorised owner Google account.");void signOut(auth);}
+   else {setUser(next);if(next)setError("");}
    setChecked(true);
  }),[]);
  useEffect(()=>{
@@ -47,7 +47,7 @@ export function AdminPortal({ onClose }: { onClose: () => void }) {
 
  const login=async()=>{
    setBusy(true);setError("");
-   try{const result=await signInWithPopup(auth,new GoogleAuthProvider());if(result.user.email!==OWNER||!result.user.emailVerified){await signOut(auth);setError("Access denied. This is not the authorised owner account.");}}
+   try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});const result=await signInWithPopup(auth,provider);if(result.user.email?.toLowerCase()!==OWNER){await signOut(auth);setUser(null);setError("Access denied. Select "+OWNER+" in the Google account chooser.");}else{setUser(result.user);setError("");}}
    catch(e){setError(e instanceof Error?e.message:"Google sign-in failed.");}
    finally{setBusy(false);}
  };
