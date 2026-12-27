@@ -43,6 +43,10 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { ACHIEVEMENTS, EXPERIENCES, PROJECTS, SKILLS, SOFT_SKILLS } from "../constants";
 import type { Project, Skill, SoftSkill } from "../types";
+import { AdminPortal } from "./AdminPortal";
+import { PortfolioVisualizations } from "./PortfolioVisualizations";
+import { ManagedContent } from "./ManagedContent";
+import "../admin.css";
 
 type SectionId =
   | "overview"
@@ -253,6 +257,7 @@ const EDUCATION = [
 ];
 
 export function Dashboard() {
+  const [adminPortalOpen, setAdminPortalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId>("overview");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All projects");
@@ -857,6 +862,12 @@ export function Dashboard() {
             </article>
           </section>
 
+          <PortfolioVisualizations
+            projects={projectBreakdown.map(({ category, count }) => ({ label: category, count }))}
+            skills={skillDistribution.map(({ category, count }) => ({ label: category, count }))}
+            achievements={achievementBreakdown.map(({ category, count }) => ({ label: category, count }))}
+          />
+
           <section id="about" className="panel about-panel dashboard-section reveal-on-scroll">
             <div className="section-heading">
               <div><div className="section-kicker">A LITTLE ABOUT ME</div><h2>Curious about the <span>why behind the data.</span></h2></div>
@@ -877,6 +888,8 @@ export function Dashboard() {
               </div>
             </div>
           </section>
+
+          <ManagedContent />
 
           <section id="skills" className="skills-dashboard dashboard-section reveal-on-scroll">
             <div className="skills-section-heading">
@@ -1250,7 +1263,7 @@ export function Dashboard() {
           </section>
 
           <footer className="dashboard-footer">
-            <span>© {new Date().getFullYear()} Amol Patil</span>
+            <button type="button" className="copyright-admin-trigger" onClick={() => setAdminPortalOpen(true)} aria-label="Open site owner sign-in">© {new Date().getFullYear()} Amol Patil</button>
             <div className="footer-links">
               <a href="https://github.com/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a>
               <a href="https://linkedin.com/in/amol-rangrao-patil" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
@@ -1370,6 +1383,7 @@ export function Dashboard() {
           </section>
         </div>
       )}
+      {adminPortalOpen && <AdminPortal onClose={() => setAdminPortalOpen(false)} />}
     </div>
   );
 }
